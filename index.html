@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ücretsiz Gizli Veli Testi | Ben Dijital Veli Takip</title>
+<meta name="description" content="Kreş, anaokulu, kurs ve etüt merkezleri için ücretsiz Gizli Veli Testi: kurumunuza veli gibi yazıyoruz, ilk cevap süresini ve takibi ölçüp raporluyoruz.">
+<style>
+:root{--ink:#1d2433;--muted:#5b6475;--bg:#fffaf5;--card:#fff;--brand:#e8603c;--brand-d:#c94b2a;--soft:#fdeee7;--green:#1f9d55;--line:#efe4db}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:17px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:18px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;letter-spacing:-.3px}
+.logo span{color:var(--brand)}
+.top-cta{font-size:15px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);padding:8px 14px;border-radius:999px}
+.hero{padding:40px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;background:var(--soft);color:var(--brand-d);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+h1{font-size:44px;line-height:1.12;letter-spacing:-1px;margin-bottom:18px}
+h1 em{font-style:normal;color:var(--brand)}
+.lead{font-size:19px;color:var(--muted);margin-bottom:26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;padding:15px 22px;border-radius:14px;font-size:17px}
+.btn-wa{background:var(--green);color:#fff}
+.btn-wa:hover{filter:brightness(.95)}
+.btn-2{background:#fff;border:1.5px solid var(--line)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+.phone{background:#fff;border-radius:28px;box-shadow:0 20px 50px rgba(29,36,51,.12);padding:18px;max-width:360px;margin-left:auto;border:1px solid var(--line)}
+.phone .bar{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:12px}
+.msg{padding:10px 13px;border-radius:14px;font-size:15px;margin-bottom:9px;max-width:88%}
+.in{background:#f1f3f6}
+.out{background:#dcf8c6;margin-left:auto}
+.sys{background:var(--soft);color:var(--brand-d);font-size:13px;font-weight:600;text-align:center;max-width:100%}
+.t{display:block;font-size:11px;color:var(--muted);margin-top:3px;text-align:right}
+section{padding:56px 0}
+h2{font-size:32px;line-height:1.2;letter-spacing:-.5px;margin-bottom:12px}
+.sub{color:var(--muted);font-size:18px;max-width:680px;margin-bottom:30px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:16px}
+.ic{font-size:28px;margin-bottom:10px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.step h3{font-size:17px;margin:8px 0 6px}
+.step p{font-size:15px;color:var(--muted)}
+.band{background:var(--ink);color:#fff;border-radius:26px;padding:40px}
+.band h2{color:#fff}
+.band .sub{color:#c9cfdb}
+.band ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;margin-bottom:28px}
+.band li{padding-left:28px;position:relative}
+.band li:before{content:"✓";position:absolute;left:0;color:#7ee2a8;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.about{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.avatar{width:120px;height:120px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:var(--brand)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin-top:8px;font-size:16px}
+.final{text-align:center}
+.final .btns{justify-content:center}
+footer{padding:30px 0 90px;color:var(--muted);font-size:14px;text-align:center}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;z-index:9}
+.sticky .btn{width:100%;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+@media (max-width:860px){
+ h1{font-size:33px}
+ .hero .wrap,.grid3,.trust{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr;row-gap:28px}
+ .phone{margin:10px auto 0}
+ .band{padding:28px 22px}
+ .band ul{grid-template-columns:1fr}
+ h2{font-size:26px}
+ .about{grid-template-columns:1fr;text-align:center}
+ .avatar{margin:0 auto}
+ .sticky{display:block}
+ .top-cta{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <div class="logo">Ben Dijital <span>Veli Takip</span></div>
+  <a class="top-cta" href="#test">Ücretsiz test</a>
+ </div>
+</header>
+
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow">Kreş, anaokulu, kurs ve etüt sahipleri için</span>
+   <h1>Kayıtlar az mı? Belki sorun veli bulmak değil, <em>gelen veliyi kaçırmak.</em></h1>
+   <p class="lead">Ücretsiz <strong>Gizli Veli Testi</strong> ile kurumunuza gerçek bir veli gibi yazıyorum. İlk cevabın kaç dakikada geldiğini ve takibin yapılıp yapılmadığını ölçüp sonucu 1 sayfalık raporla size gönderiyorum.</p>
+   <div class="btns">
+    <a class="btn btn-wa wa-link" href="#">💬 Ücretsiz Gizli Veli Testi</a>
+    <a class="btn btn-2" href="#test">Test nasıl yapılıyor?</a>
+   </div>
+   <p class="note">Ücretsiz ve bağlayıcı değil. WhatsApp'tan yazmanız yeterli.</p>
+  </div>
+  <div class="phone" aria-label="Örnek veli yazışması">
+   <div class="bar"><span>Kurumunuzun WhatsApp'ı</span><span>●●●</span></div>
+   <div class="msg in">Merhaba, 4 yaşındaki kızım için ön kayıt bilgisi alabilir miyim?<span class="t">20:14</span></div>
+   <div class="msg out">Merhaba Ayşe Hanım 👋 Başvurunuz bize ulaştı. Yarın sizi hangi saatte arayalım? Bu arada tanışma gününe de davetlisiniz.<span class="t">20:15 ✓✓</span></div>
+   <div class="msg sys">🔔 Müdüre bildirim gitti: "Yeni ön kayıt, 4 yaş, akşam aranmak istiyor"</div>
+   <div class="msg out">Ayşe Hanım, tanışma günümüz cumartesi 11:00'de. Yerinizi ayırayım mı?<span class="t">3. gün ✓✓</span></div>
+   <div class="msg in">Evet, gelelim 🙂<span class="t">3. gün</span></div>
+  </div>
+ </div>
+</div>
+
+<section style="padding-top:20px">
+ <div class="wrap">
+  <h2>Veliler kaybolmuyor, unutuluyor</h2>
+  <p class="sub">Kayıt döneminde telefonlar, formlar ve WhatsApp mesajları aynı anda gelir. Çoğu zaman sorun eğitim kalitesi değil; cevap hızı ve takip.</p>
+  <div class="grid3">
+   <div class="card"><div class="ic">⏱️</div><h3>Geç gelen cevap</h3><p>Akşam 21:47'de yazan veliye cevap ertesi gün öğlen gidiyor. O arada veli 2-3 kuruma daha yazmış oluyor.</p></div>
+   <div class="card"><div class="ic">📒</div><h3>Defterde kalan numara</h3><p>"Sonra ararım" denen veli, yoğun bir günün arasında listeden düşüyor.</p></div>
+   <div class="card"><div class="ic">🔁</div><h3>İkinci adımın olmaması</h3><p>Bir kez aranıp ulaşılamayan veliye çoğu zaman bir daha dönülmüyor.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="test">
+ <div class="wrap">
+  <h2>Gizli Veli Testi nasıl yapılıyor?</h2>
+  <p class="sub">Testi bizzat ben yapıyorum. Ekibiniz fark etmez, kimse zor durumda kalmaz; sonucu yalnızca size gönderiyorum.</p>
+  <div class="steps">
+   <div class="step"><h3>WhatsApp'tan yazın</h3><p>Kurumunuzun adını ve şehrini göndermeniz yeterli.</p></div>
+   <div class="step"><h3>Veli gibi yazıyorum</h3><p>Kurumunuza sıradan bir veli sorusuyla ulaşıyorum: WhatsApp, telefon ya da formdan.</p></div>
+   <div class="step"><h3>Ölçüyorum</h3><p>İlk cevap kaç dakikada geldi, ne söylendi, ikinci kez dönüldü mü?</p></div>
+   <div class="step"><h3>1 sayfalık rapor</h3><p>Sonuç ve 3 somut öneri WhatsApp'tan size gelir. İsterseniz 15 dakikada birlikte bakarız.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="nasil">
+ <div class="wrap">
+  <h2>Testte açık çıkarsa: Ben Dijital Veli Takip</h2>
+  <p class="sub">Açığı otomatik kapatan sistem. Yeni bir program öğrenmeniz gerekmiyor; mevcut WhatsApp'ınız ve Google hesabınızla çalışır.</p>
+  <div class="steps">
+   <div class="step"><h3>Veli başvurur</h3><p>Web sitenizdeki, Instagram'daki ya da reklamdaki ön kayıt formundan.</p></div>
+   <div class="step"><h3>1 dakikada karşılama</h3><p>Veliye kurumunuz adına sıcak bir WhatsApp mesajı gider.</p></div>
+   <div class="step"><h3>Size bildirim</h3><p>Kim, hangi yaş, ne zaman aranmak istiyor: telefonunuza anında düşer.</p></div>
+   <div class="step"><h3>Takip ve rapor</h3><p>Kayıt olmayan veliye 1, 3 ve 7. gün hatırlatma. Haftalık "kaç başvuru, kaç kayıt" raporu.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="rapor">
+ <div class="wrap">
+  <div class="band">
+   <h2>Ücretsiz Gizli Veli Testi</h2>
+   <p class="sub">Kurumunuza gerçek bir veli gibi yazıyorum ve sonucu size raporluyorum. Sistemi almasanız da rapor sizde kalır.</p>
+   <ul>
+    <li>İlk cevap kaç dakikada geldi?</li>
+    <li>Telefon, form ve WhatsApp'tan hangisi cevapsız kaldı?</li>
+    <li>Veliye ikinci kez dönüldü mü?</li>
+    <li>Kayıt dönemi için 3 somut öneri</li>
+   </ul>
+   <div class="btns">
+    <a class="btn btn-wa wa-link" href="#">💬 WhatsApp'tan testi iste</a>
+    <a class="btn btn-2 form-link" href="#" style="color:var(--ink)">📝 Formu doldur</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Kimler için?</h2>
+  <p class="sub">Velisiyle ön kayıt üzerinden tanışan her eğitim kurumu için.</p>
+  <div class="tags">
+   <span class="tag">Anaokulu ve kreşler</span><span class="tag">Kurs merkezleri</span><span class="tag">LGS / YKS hazırlık</span><span class="tag">Etüt merkezleri</span><span class="tag">Spor okulları</span><span class="tag">Dans ve pilates stüdyoları</span><span class="tag">Dil ve sanat okulları</span>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>İçiniz rahat olsun</h2>
+  <div class="trust" style="margin-top:22px">
+   <div class="card"><div class="ic">🔐</div><h3>Veriler sizde kalır</h3><p>Veli bilgileri kurumunuzun kendi Google hesabındaki tabloda tutulur. Mesajlar yalnızca izin veren veliye gider (KVKK).</p></div>
+   <div class="card"><div class="ic">📱</div><h3>Mevcut numaranızla</h3><p>Yeni bir hat ya da uygulama gerekmez. WhatsApp'ınızı telefonda kullanmaya devam edersiniz.</p></div>
+   <div class="card"><div class="ic">🛠️</div><h3>Kurulum bizden</h3><p>Sistemi biz kurarız, ekibinize 30 dakikada anlatırız. Sorunuz olduğunda karşınızda bir çağrı merkezi değil, kurulumu yapan kişi olur.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="about">
+   <div class="avatar">KK</div>
+   <div>
+    <h2 style="font-size:24px">Kübra Kolaç</h2>
+    <p style="color:var(--muted);font-weight:600;margin-bottom:8px">Dijital Büyüme Danışmanı · Ben Dijital</p>
+    <p>Eğitim kurumlarıyla web sitesi, reklam ve sosyal medya üzerine çalışıyorum. Bu işte gördüğüm en büyük açık şu: başvuru geliyor ama takibi yapılamıyor. Gizli Veli Testi bu açığı görmenin en kısa yolu; Ben Dijital Veli Takip de onu kapatmak için kurduğum sistem. Kurulumu ben yapıyorum, sorunuz olduğunda karşınızda bir çağrı merkezi değil, ben varım.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Sık sorulanlar</h2>
+  <details><summary>Bilgisayardan anlamayan ekibim kullanabilir mi?</summary><p>Evet. Ekibiniz sadece telefona gelen bildirimi görür ve tablodaki "durum" sütununu günceller. Gerisi otomatik.</p></details>
+  <details><summary>Velilere spam gibi mesaj gitmez mi?</summary><p>Hayır. Mesajlar yalnızca formu doldurup izin veren ya da size kendisi yazan veliye gider. Kayıt olan veya "ilgilenmiyorum" diyen veliye takip durur.</p></details>
+  <details><summary>Test gerçekten ücretsiz mi?</summary><p>Evet. Test ve rapor ücretsiz, sonrasında hiçbir şey almak zorunda değilsiniz.</p></details>
+  <details><summary>Çalışanlarım test edildiğini anlar mı?</summary><p>Hayır. Sıradan bir veli sorusu gibi yazıyorum. Kimseyi zor durumda bırakmıyorum, sonucu yalnızca size gönderiyorum.</p></details>
+  <details><summary>Sistemin ücreti ne kadar?</summary><p>Kurumunuzun büyüklüğüne ve başvuru kanallarınıza göre değişiyor. Testten sonraki 15 dakikalık görüşmede net rakam veriyorum.</p></details>
+  <details><summary>Taahhüt var mı?</summary><p>Hayır, aylık çalışıyoruz. Memnun kalmazsanız bir sonraki ay devam etmezsiniz.</p></details>
+  <details><summary>Test için ne vermem gerekiyor?</summary><p>Sadece kurumunuzun adı ve şehri. Gerisini ben yapıyorum.</p></details>
+ </div>
+</section>
+
+<section class="final">
+ <div class="wrap">
+  <h2>Bu kayıt döneminde hiçbir veli cevapsız kalmasın</h2>
+  <p class="sub" style="margin:0 auto 24px">Önce ücretsiz Gizli Veli Testi ile kurumunuzun bugünkü durumunu görün, sonra karar verin.</p>
+  <div class="btns"><a class="btn btn-wa wa-link" href="#">💬 Ücretsiz Gizli Veli Testi</a></div>
+ </div>
+</section>
+
+<footer>
+ Ben Dijital · Kübra Kolaç, Dijital Büyüme Danışmanı · Sakarya<br>
+ Formdaki bilgileriniz yalnızca sizinle iletişim için kullanılır, üçüncü kişilerle paylaşılmaz.
+</footer>
+
+<div class="sticky"><a class="btn btn-wa wa-link" href="#">💬 Ücretsiz Gizli Veli Testi</a></div>
+
+<script>
+// Tek yerden değiştirilecek ayarlar
+var WHATSAPP = "905411466521"; // Kübra'nın WhatsApp Business numarası
+var MESAJ = "Merhaba, ücretsiz Gizli Veli Testi istiyorum.";
+var FORM = "https://decent-rowan-633788.hostingersite.com/form/gorusme";
+var PIXEL_ID = ""; // Meta Pixel (veri kümesi) kimliği; boşsa piksel yüklenmez
+if (PIXEL_ID) {
+ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+ fbq('init', PIXEL_ID); fbq('track', 'PageView');
+}
+function olay(ad){ if (window.fbq) fbq('track', ad, {content_name: 'Gizli Veli Testi'}); }
+document.querySelectorAll('.wa-link').forEach(function(a){a.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(MESAJ);a.target="_blank";a.rel="noopener";a.addEventListener('click',function(){olay('Contact')})});
+document.querySelectorAll('.form-link').forEach(function(a){a.href=FORM;a.target="_blank";a.rel="noopener";a.addEventListener('click',function(){olay('Lead')})});
+</script>
+</body>
+</html>
