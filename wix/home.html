@@ -103,7 +103,7 @@ section{padding:clamp(4rem,9vw,7rem) 0}
 .sec-head p{margin-top:1rem;color:var(--ink2);font-size:1.05rem}
 
 /* ekip kartları */
-.team{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
 @media (max-width:980px){.team{grid-template-columns:1fr}}
 .card{border:2px solid var(--ink);border-radius:var(--r);background:#fff;padding:1.6rem;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .25s ease, box-shadow .25s ease}
 .card:hover{transform:translateY(-4px);box-shadow:8px 8px 0 var(--ink)}
@@ -240,7 +240,7 @@ html.still .reveal,html.still .feed p{opacity:1;transform:none}
       <h3>Bugün iş başında <small id="clock">09:12</small></h3>
       <div class="staff"><div class="av" style="background:var(--green)">DS</div><div><b>Dijital Sekreter</b><span class="st"><i class="dot"></i>Çevrimiçi · 7/24</span></div></div>
       <div class="staff"><div class="av" style="background:var(--coral)">DP</div><div><b>Dijital Pazarlamacı</b><span class="st"><i class="dot"></i>İş başında</span></div></div>
-      <div class="staff"><div class="av" style="background:#A69F90">DT</div><div><b>Dijital Teklifçi</b><span class="st"><i class="dot soon"></i>Yakında ekibe katılıyor</span></div></div>
+      <div class="staff"><div class="av" style="background:var(--violet)">VT</div><div><b>Veli Takip</b><span class="st"><i class="dot"></i>Eğitim kurumlarında iş başında</span></div></div>
       <div class="feed" id="feed" aria-live="polite">
         <p><time>09:12</time><span>Sekreter, Ayşe Hanım'a cuma 14:00 randevusunu yazdı.</span></p>
         <p><time>11:30</time><span>Pazarlamacı, cumartesi kampanyasının gönderisini onayınıza sundu.</span></p>
@@ -302,22 +302,8 @@ html.still .reveal,html.still .feed p{opacity:1;transform:none}
           <li>Karar vermeyen veliye 3, 5 ve 7. gün nazikçe yazar</li>
           <li>Her hafta "kaç başvuru, kaç kayıt" raporu</li>
         </ul>
-        <div class="price"><b>Ücretsiz test</b><small>Gizli Veli Testi ile başlar</small></div>
+        <div class="price"><b>2.500 ₺</b><small>/ay'dan başlayan fiyatlarla · önce ücretsiz test</small></div>
         <a class="btn ink go" href="https://velitakip.bendijital.com" target="_top">Veli Takip'i tanıyın →</a>
-      </article>
-      <article class="card soonc reveal">
-        <span class="tag soon">Yakında</span>
-        <div class="badge">DT</div>
-        <h3>Dijital Teklifçi</h3>
-        <p class="role">Teklif, onay ve takip</p>
-        <ul>
-          <li>Müşterinize düzgün bir teklif hazırlayıp gönderir</li>
-          <li>Onay gelince size haber verir</li>
-          <li>Cevap gelmeyen teklifleri nazikçe takip eder</li>
-          <li>Hangi teklif kazandırdı, raporlar</li>
-        </ul>
-        <div class="price"><b>Ön kayıt</b><small>ilk kullananlardan olun</small></div>
-        <a class="btn ghost go" data-wa="Merhaba, Dijital Teklifçi çıktığında haber almak istiyorum." href="#" target="_blank" rel="noopener">Çıkınca haber verin</a>
       </article>
     </div>
   </div>
@@ -434,7 +420,6 @@ html.still .reveal,html.still .feed p{opacity:1;transform:none}
       <p><a href="https://www.bendijital.com/dijital-sekreter" target="_top">Dijital Sekreter</a></p>
       <p><a href="https://www.bendijital.com/dijital-pazarlamaci" target="_top">Dijital Pazarlamacı</a></p>
       <p><a href="https://velitakip.bendijital.com" target="_top">Veli Takip</a></p>
-      <p style="opacity:.6">Dijital Teklifçi · yakında</p>
     </div>
     <div>
       <h4>İletişim</h4>

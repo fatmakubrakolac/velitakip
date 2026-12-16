@@ -67,15 +67,12 @@ h4{font-size:13px;font-weight:800;letter-spacing:.14em;color:#e48bff;margin-bott
  <div class="nl">
   <div>
    <small>ÜCRETSİZ BÜLTEN</small>
-   <h3>Ücretsiz prompt ve ipuçları <span>e&#8209;postanıza gelsin.</span></h3>
+   <h3>Ücretsiz prompt ve ipuçları <span>WhatsApp'ınıza gelsin.</span></h3>
    <p>Yapay zekâ ve dijital büyüme için pratik içerikler. Spam yok, istediğiniz an ayrılın.</p>
   </div>
   <div>
-   <form id="f" novalidate>
-    <input type="email" id="e" name="email" placeholder="E-posta adresiniz" required aria-label="E-posta adresiniz">
-    <button type="submit" id="b">Abone Ol →</button>
-   </form>
-   <div class="note" id="n">Kaydolarak e-posta almayı kabul etmiş olursunuz.</div>
+   <a class="wa" id="b" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%" target="_blank" rel="noopener" href="https://wa.me/905411466521?text=Merhaba%2C%20ipu%C3%A7lar%C4%B1n%C4%B1z%C4%B1%20WhatsApp%27tan%20almak%20istiyorum.">WhatsApp'tan isteyin →</a>
+   <div class="note" id="n">İpuçlarını WhatsApp'tan gönderiyoruz. Spam yok.</div>
   </div>
  </div>
 
@@ -112,15 +109,5 @@ h4{font-size:13px;font-weight:800;letter-spacing:.14em;color:#e48bff;margin-bott
   <a class="up" target="_top" href="https://www.bendijital.com/#">Başa dön ↑</a>
  </div>
 </div>
-<script>
-(function(){var f=document.getElementById('f'),e=document.getElementById('e'),b=document.getElementById('b'),n=document.getElementById('n');
-f.addEventListener('submit',function(ev){ev.preventDefault();var v=e.value.trim();
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){n.className='note err';n.textContent='Lütfen geçerli bir e-posta adresi yazın.';return}
- b.disabled=true;b.textContent='Gönderiliyor…';
- fetch('https://formsubmit.co/ajax/fatmakubrakolac@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:v,_subject:'Ben Dijital – Yeni bülten kaydı',_template:'table',_captcha:'false'})})
- .then(function(r){if(!r.ok)throw 0;n.className='note ok';n.textContent='Teşekkürler! Bültene kaydoldunuz.';f.reset();b.textContent='Kaydoldunuz ✓'})
- .catch(function(){n.className='note err';n.textContent='Bir sorun oluştu, lütfen tekrar deneyin.';b.disabled=false;b.textContent='Abone Ol →'})});
-})();
-</script>
 <script>(function(){var B=1206;function f(){var w=innerWidth,h=innerHeight,d=document.documentElement;d.style.zoom=1;if(w>=700){d.style.zoom=w/B;return}var el=document.body.firstElementChild;var c=el?el.scrollHeight:0;if(c>h+2&&h>80)d.style.zoom=Math.max(.5,h/c)}f();addEventListener('resize',f);addEventListener('load',f);setTimeout(f,600)})()</script>
 </body></html>
