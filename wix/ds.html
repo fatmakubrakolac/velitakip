@@ -472,7 +472,7 @@ html.still .rv{opacity:1;transform:none}
     <div class="navlinks">
       <span class="online" title="Dijital Sekreter 7/24 çalışır"><i></i><span>Sekreter çevrimiçi · 7/24</span></span>
       <a href="#gun">Nasıl çalışır?</a>
-      <a href="#fiyat">Fiyatlar</a>
+      <a href="#fiyat">Paketler</a>
       <a href="#sorular">Sorular</a>
       <a class="btn btn-ink wa-link" href="#" target="_blank" rel="noopener">Hemen deneyin</a>
     </div>
@@ -672,14 +672,14 @@ html.still .rv{opacity:1;transform:none}
 <section class="sec" id="fiyat" style="background:var(--paper2)">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow">Fiyatlar</span>
+      <span class="eyebrow">Paketler</span>
       <h2 class="disp">Bir sekreter maaşının küçük bir kısmı.</h2>
-      <p>Sürpriz ücret yok. Kurulum bir kere ödenir, sonra her ay sabit ücret.</p>
+      <p>Sürpriz ücret yok. Kurulum bir kere, sonra her ay sabit ücret. Fiyatı 15 dakikalık bir görüşmede işinize göre netleştiririz.</p>
     </div>
     <div class="prices rv">
       <div class="ticket">
         <h3>Başlangıç</h3><p class="for">Mesajlara ve aramalara yetişemeyen işletmeler için</p>
-        <div class="amt">1.990 ₺<small> /ay</small></div><p class="setup">Kurulum: 4.900 ₺ (bir kere)</p>
+        <div class="amt" style="font-size:2.3rem">Görüşelim</div><p class="setup">İşinize göre fiyat</p>
         <hr>
         <ul><li>WhatsApp'a 7/24 otomatik cevap</li><li>Cevapsız aramaya anında mesaj</li><li>Randevu oluşturma ve hatırlatma</li><li>Pazartesi sabahı haftalık rapor</li></ul>
         <a class="btn btn-ink wa-link" data-msg="Başlangıç paketi hakkında bilgi almak istiyorum." href="#" target="_blank" rel="noopener">Bu paketi konuşalım</a>
@@ -687,7 +687,7 @@ html.still .rv{opacity:1;transform:none}
       <div class="ticket hot">
         <span class="badge">En çok tercih edilen</span>
         <h3>Profesyonel</h3><p class="for">Büyümek, müşterisini hiç kaybetmemek isteyenler için</p>
-        <div class="amt">3.490 ₺<small> /ay</small></div><p class="setup">Kurulum: 7.900 ₺ (bir kere)</p>
+        <div class="amt" style="font-size:2.3rem">Görüşelim</div><p class="setup">İşinize göre fiyat</p>
         <hr>
         <ul><li>Başlangıç paketindeki her şey</li><li>Patron hattı: mesajla ya da sesle yönetin</li><li>Fiyat sorup kaybolana nazik takip</li><li>Memnun müşteriden Google yorumu isteme</li><li>İşinize özel konuşma şablonu</li></ul>
         <a class="btn btn-ink wa-link" data-msg="Profesyonel paket hakkında bilgi almak istiyorum." href="#" target="_blank" rel="noopener">Bu paketi konuşalım</a>
@@ -701,7 +701,7 @@ html.still .rv{opacity:1;transform:none}
         <a class="btn btn-line wa-link" data-msg="Premium paket için ön kayıt olmak istiyorum." href="#" target="_blank" rel="noopener">Ön kayıt olun</a>
       </div>
     </div>
-    <p class="tax">Fiyatlara KDV dahil değildir. WhatsApp ve yapay zekâ kullanım ücretleri aylık ücrete dahildir.</p>
+    <p class="tax">WhatsApp ve yapay zekâ kullanım ücretleri aylık ücrete dahildir.</p>
     <div class="guarantee rv">
       <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
         <defs><path id="circ" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
@@ -760,11 +760,12 @@ html.still .rv{opacity:1;transform:none}
     <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener" style="min-height:68px;font-size:1.15rem;padding:0 2em"><svg><use href="#i-wa"/></svg>WhatsApp'ta hemen deneyin</a>
     <form class="msgform" id="msgform" onsubmit="return false">
       <h3>Ya da bize yazın, size dönelim.</h3>
-      <p>Üç kutuyu doldurun. Gönder'e bastığınızda WhatsApp açılır, mesajınız hazır yazılmış olur.</p>
+      <p>Kutuları doldurun. Gönder'e bastığınızda WhatsApp açılır, mesajınız hazır yazılmış olur. Telefonunuzu yazarsanız biz de sizi arayabiliriz.</p>
       <div class="frow">
         <label>Adınız<input id="fName" type="text" placeholder="Örn: Mehmet Yılmaz" autocomplete="name"></label>
         <label>İşiniz<select id="fBiz"></select></label>
       </div>
+      <label>Telefonunuz (isteğe bağlı)<input id="fTel" type="tel" placeholder="Örn: 0532 123 45 67" autocomplete="tel"></label>
       <label>Mesajınız<textarea id="fMsg" placeholder="Örn: Günde 20 mesaj geliyor, akşamları yetişemiyorum."></textarea></label>
       <a class="btn btn-wa" id="fSend" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Mesajı WhatsApp'tan gönderin</a>
       <p class="small">Genelde aynı gün içinde dönüş yapıyoruz.</p>
@@ -1129,6 +1130,9 @@ $$('.sector')[ORDER.indexOf('genel')].setAttribute('aria-pressed','false');
 setLinks();applyCalc();placeSun(STEPS[0].sun,STEPS[0].col);
 $('#stepH').textContent=STEPS[0].h;$('#stepP').textContent=STEPS[0].p;
 })();
+
+/* form -> n8n (tablo + Telegram) */
+document.getElementById('fSend').addEventListener('click',function(){try{var g=function(i){var e=document.getElementById(i);return e?e.value.trim():''};var d=new URLSearchParams({sayfa:'Dijital Sekreter',ad:g('fName'),telefon:g('fTel'),is:g('fBiz'),mesaj:g('fMsg')});if(!(g('fName')||g('fTel')||g('fMsg')))return;fetch('https://decent-rowan-633788.hostingersite.com/webhook/web-form',{method:'POST',mode:'no-cors',keepalive:true,body:d})}catch(e){}});
 </script>
 </body>
 </html>
