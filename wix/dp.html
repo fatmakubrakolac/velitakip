@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dijital Pazarlamacı · Ben Dijital</title>
+<meta name="description" content="Dijital Pazarlamacı: Fotoğrafı WhatsApp'tan atın; gönderiyi hazırlar, onayınızla paylaşır, reklamı yönetir ve pazartesi size reklamın kaç müşteri getirdiğini söyler.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F1EC; --paper2:#F0E6DE; --ink:#16122E; --ink2:#423C63; --violet:#5A24EE; --lilac:#ECE4FF;
+  --pink:#FF3D7F; --orange:#FF8A3D; --hot:linear-gradient(120deg,#FF3D7F,#FF8A3D); --green:#1FAF5A; --wa-bg:#EFE7DD; --wa-out:#D9FDD3;
+  --fs:19px;
+  --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;font-size:var(--fs);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.big{--fs:22px}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.55;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.06;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.disp{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.95}
+.eyebrow{font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+.hotx{background:var(--hot);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:58px;padding:0 1.5em;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--green);color:#fff;box-shadow:0 10px 0 -4px #12814A}
+.btn-ink{background:var(--ink);color:#fff;box-shadow:0 10px 0 -4px var(--pink)}
+.btn-hot{background:var(--hot);color:#fff;box-shadow:0 10px 0 -4px #B8235A}
+.btn-line{border:2px solid currentColor}
+.btn svg{width:24px;height:24px;flex:none}
+
+/* A11Y + NAV */
+.a11y{background:var(--ink);color:#fff}
+.a11y .wrap{display:flex;justify-content:flex-end;align-items:center;gap:8px;min-height:44px;font-size:.78rem}
+.a11y .wrap>span{margin-right:auto;opacity:.75}
+.a11y button{min-height:36px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:.78rem}
+.a11y button[aria-pressed="true"]{background:var(--pink)}
+nav{padding:22px 0}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-img{width:46px;height:46px;border-radius:14px;display:block}
+.logo b{font-family:var(--display);font-size:1.15rem;letter-spacing:-.02em;display:block;line-height:1}
+.logo small{font-size:.72rem;color:var(--ink2)}
+.navlinks{display:flex;gap:26px;align-items:center}
+.navlinks a{text-decoration:none;font-weight:700;font-size:.92rem}
+.navlinks .btn{min-height:48px;font-size:.9rem;white-space:nowrap}
+.online{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.8rem;padding:8px 14px;border-radius:999px;background:rgba(255,61,127,.1);color:#C21D5C;white-space:nowrap}
+.online i{width:9px;height:9px;border-radius:50%;background:var(--pink);position:relative}
+.online i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--pink);animation:ping 1.8s infinite}
+@keyframes ping{to{transform:scale(2.6);opacity:0}}
+
+/* HERO */
+.hero{position:relative;padding:20px 0 90px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;grid-template-areas:'top ph' 'bot ph';column-gap:40px;align-items:center}
+.h-top{grid-area:top;align-self:end}.h-bot{grid-area:bot;align-self:start}.ph-stage{grid-area:ph}
+.hero h1{font-size:clamp(44px,5.6vw,84px);margin:18px 0 26px}
+.hero h1 .l2{display:block;color:var(--ink2)}
+.hero h1 .days{font-variant-numeric:tabular-nums;color:var(--pink)}
+.hero h1 .l3{display:block;max-height:0;opacity:0;overflow:hidden;transition:max-height .8s,opacity .8s .2s}
+.hero.done h1 .l3{max-height:2.4em;opacity:1}
+.hero.done h1 .l2{text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:.08em;color:#9A96B5}
+.lead{font-size:1.15rem;max-width:33em;color:var(--ink2)}
+.lead strong{color:var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;font-size:.88rem;font-weight:700;color:var(--ink2)}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green)}
+.ph-stage{position:relative;display:grid;place-items:center;min-height:640px}
+.blob{position:absolute;width:520px;height:520px;border-radius:50%;background:var(--hot);filter:blur(80px);opacity:.18}
+
+/* PHONE */
+.phone{position:relative;width:310px;height:620px;border-radius:52px;background:#0F0C24;padding:12px;box-shadow:0 40px 80px -30px rgba(22,18,46,.55),inset 0 0 0 2px #2D2752;flex:none}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:#0F0C24;z-index:5}
+.screen{position:relative;height:100%;border-radius:41px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+/* IG profile */
+.ig{padding:54px 14px 10px;color:#111;font-size:.72rem}
+.ig-top{display:flex;align-items:center;gap:14px}
+.ig-av{width:62px;height:62px;border-radius:50%;padding:3px;background:#ddd;flex:none;transition:background .6s}
+.hero.done .ig-av{background:var(--hot)}
+.ig-av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--ink);border:3px solid #fff;color:#fff;font-family:var(--display);font-weight:800;font-size:1rem}
+.ig-stats{display:flex;gap:14px;text-align:center}
+.ig-stats b{display:block;font-size:.95rem;font-variant-numeric:tabular-nums}
+.ig-name{font-weight:700;margin:10px 0 2px;font-size:.8rem}
+.ig-bio{color:#555;line-height:1.35}
+.ig-last{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 10px;border-radius:999px;background:#FFE1E1;color:#B4232A;font-weight:700;font-size:.68rem;transition:.5s}
+.ig-last::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.hero.done .ig-last{background:#DDF7E7;color:#12763C}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:12px}
+.tile{aspect-ratio:1;position:relative;perspective:600px}
+.tile>div{position:absolute;inset:0;backface-visibility:hidden;transition:transform .7s cubic-bezier(.3,.7,.2,1);display:flex;align-items:flex-end;padding:6px;font-family:var(--display);font-weight:800;font-size:.68rem;line-height:1;letter-spacing:-.02em;overflow:hidden}
+.tile .old{background:#D9D4CF;color:#9b958f;filter:grayscale(1)}
+.tile .old::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(255,255,255,.25) 6px 7px)}
+.tile .new{transform:rotateY(180deg);color:#fff}
+.tile.flip .old{transform:rotateY(-180deg)}
+.tile.flip .new{transform:rotateY(0)}
+.tile .new i{position:absolute;right:-14px;top:-14px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.22)}
+
+/* CHAT */
+.wa-head{background:var(--violet);color:#fff;padding:52px 16px 12px;display:flex;align-items:center;gap:10px;flex:none}
+.wa-head .av{width:38px;height:38px;border-radius:50%;background:#fff3;display:grid;place-items:center;font-weight:700;font-size:.8rem}
+.wa-head b{display:block;font-size:.88rem;line-height:1.2}
+.wa-head small{font-size:.7rem;opacity:.85}
+.msgs{flex:1;overflow-y:auto;padding:14px 10px 16px;display:flex;flex-direction:column;gap:7px;scrollbar-width:none;background:var(--wa-bg);background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px;white-space:pre-line}
+.msgs::-webkit-scrollbar{display:none}
+.b{max-width:84%;padding:7px 10px 5px;border-radius:12px;font-size:.78rem;line-height:1.4;box-shadow:0 1px 0 rgba(0,0,0,.08);opacity:0;transform:translateY(8px) scale(.96);transition:.35s cubic-bezier(.2,.9,.3,1.3);color:#111}
+.b.in{opacity:1;transform:none}
+.b i{display:block;text-align:right;font-style:normal;font-size:.62rem;color:#667;margin-top:2px}
+.b .tick{color:#34B7F1;font-weight:700}
+.b.cus{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.b.out{align-self:flex-end;background:var(--wa-out);border-top-right-radius:3px}
+.b.post{padding:5px;max-width:78%}
+.b.post .pimg{border-radius:8px;aspect-ratio:1;display:flex;align-items:flex-end;padding:10px;color:#fff;font-family:var(--display);font-weight:800;font-size:1rem;line-height:1;position:relative;overflow:hidden}
+.b.post .pimg i{position:absolute;right:-20px;top:-20px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.2)}
+.b.post p{padding:6px 4px 0;font-size:.72rem}
+.b.voice{display:flex;align-items:center;gap:8px}
+.b.voice .wave{display:flex;gap:2px;align-items:center;height:18px}
+.b.voice .wave span{width:3px;background:#0B6E4F;border-radius:2px}
+.typing{align-self:flex-start;background:#fff;padding:10px 14px;border-radius:12px;display:flex;gap:4px}
+.typing.r{align-self:flex-end;background:var(--wa-out)}
+.typing span{width:7px;height:7px;border-radius:50%;background:#7a8a80;animation:dot 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.wa-input{flex:none;display:flex;gap:8px;padding:8px 10px 18px;align-items:center;background:var(--wa-bg)}
+.wa-input div{flex:1;height:38px;border-radius:20px;background:#fff;font-size:.72rem;color:#999;display:flex;align-items:center;padding-left:14px}
+.wa-input span{width:38px;height:38px;border-radius:50%;background:var(--violet);display:grid;place-items:center}
+.wa-input svg{width:18px;fill:#fff}
+
+/* MARQUEE */
+.marquee{background:var(--ink);color:#fff;overflow:hidden;padding:22px 0;transform:rotate(-1.2deg);margin:0 -2%;position:relative;z-index:3}
+.marquee .track{display:flex;gap:40px;width:max-content;animation:mq 45s linear infinite;font-family:var(--display);font-size:1.5rem;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.marquee .track span{display:flex;align-items:center;gap:40px}
+.marquee .track span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--hot)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.sec{padding:120px 0;position:relative}
+.sec-head{max-width:840px;margin-bottom:52px}
+.sec-head h2{font-size:clamp(38px,5.4vw,76px);margin-top:14px}
+.sec-head p{font-size:1.12rem;color:var(--ink2);margin-top:18px;max-width:36em}
+
+/* SECTORS */
+.sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sector{position:relative;text-align:left;background:#fff;border-radius:22px;padding:26px 24px 24px;min-height:150px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 0 rgba(22,18,46,.08);transition:.25s}
+.sector:hover{transform:translateY(-3px)}
+.sector svg{width:46px;height:46px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sector b{font-family:var(--display);font-size:1.35rem;letter-spacing:-.02em;line-height:1.1}
+.sector small{color:var(--ink2);font-size:.85rem}
+.sector[aria-pressed="true"]{background:var(--ink);color:#fff}
+.sector[aria-pressed="true"] svg{stroke:#fff}
+.sector[aria-pressed="true"] small{color:#C9C5E6}
+.sector[aria-pressed="true"]::after{content:"Seçildi ✓";position:absolute;right:18px;top:18px;background:var(--hot);color:#fff;font-size:.7rem;font-weight:700;padding:5px 10px;border-radius:999px}
+.sector-note{margin-top:26px;font-weight:700;color:var(--violet);min-height:1.6em}
+
+/* JOURNEY */
+.journey{background:#FFF6EF;transition:background 1s;overflow:hidden}
+.journey.j4,.journey.j5{background:#16122E;color:var(--paper)}
+.journey.j4 .eyebrow,.journey.j5 .eyebrow{color:#C3B2FF}
+.journey.j4 .step-p,.journey.j5 .step-p{color:#C9C5E6}
+.journey.j6{background:#EFE9FF}
+.jchips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.jchip{min-height:50px;padding:0 16px;border-radius:999px;border:2px solid currentColor;font-weight:700;font-size:.88rem;display:flex;align-items:center;gap:8px;opacity:.5;transition:.25s}
+.jchip b{font-family:var(--display)}
+.jchip[aria-current="true"]{opacity:1;background:currentColor}
+.jchip[aria-current="true"] span,.jchip[aria-current="true"] b{color:var(--paper)}
+.journey.j4 .jchip[aria-current="true"] span,.journey.j4 .jchip[aria-current="true"] b,.journey.j5 .jchip[aria-current="true"] span,.journey.j5 .jchip[aria-current="true"] b{color:var(--ink)}
+.jgrid{display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center}
+.jnum{font-family:var(--display);font-weight:800;font-size:clamp(80px,11vw,160px);letter-spacing:-.06em;line-height:.85}
+.jnum small{font-size:.3em;letter-spacing:0;vertical-align:1.6em;margin-left:.2em;opacity:.5}
+.step-h{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.6vw,50px);letter-spacing:-.03em;line-height:1.02;margin-top:18px}
+.step-p{font-size:1.12rem;color:var(--ink2);margin-top:14px;max-width:28em}
+.fade{transition:opacity .4s,transform .4s}.fade.out{opacity:0;transform:translateY(10px)}
+.progress{height:4px;border-radius:4px;background:rgba(22,18,46,.12);margin-top:24px;overflow:hidden;max-width:360px}
+.journey.j4 .progress,.journey.j5 .progress{background:rgba(255,255,255,.18)}
+.progress i{display:block;height:100%;width:0;background:var(--hot)}
+.jctrl{display:flex;gap:10px;margin-top:16px}
+.jctrl button{min-height:48px;padding:0 16px;font-weight:700;font-size:.85rem;border-radius:12px;background:rgba(22,18,46,.08)}
+.journey.j4 .jctrl button,.journey.j5 .jctrl button{background:rgba(255,255,255,.12)}
+.jstage{position:relative;width:420px;height:520px}
+.panel{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.96);transition:opacity .5s,transform .5s;pointer-events:none}
+.panel.on{opacity:1;transform:none}
+/* photo card */
+.photo{position:relative;width:260px;aspect-ratio:1;border-radius:18px;overflow:hidden;display:grid;place-items:center;color:#fff;box-shadow:0 30px 60px -30px rgba(22,18,46,.6)}
+.photo svg{width:46%;height:46%;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+.photo .lbl{position:absolute;left:14px;bottom:12px;font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+.photo::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.18)}
+/* p0 camera */
+.cam{position:relative;width:300px;height:420px;border-radius:30px;background:#0F0C24;display:grid;place-items:center}
+.cam .photo{transform:rotate(-5deg);filter:saturate(.35) brightness(.9);width:240px}
+.cam .corner{position:absolute;width:30px;height:30px;border:3px solid #fff;opacity:.8}
+.cam .c1{left:24px;top:24px;border-right:0;border-bottom:0}.cam .c2{right:24px;top:24px;border-left:0;border-bottom:0}.cam .c3{left:24px;bottom:70px;border-right:0;border-top:0}.cam .c4{right:24px;bottom:70px;border-left:0;border-top:0}
+.cam .shut{position:absolute;bottom:16px;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.35)}
+.cam .flash{position:absolute;inset:0;border-radius:30px;background:#fff;opacity:0}
+.panel.on .cam .flash{animation:flash .9s .6s}
+@keyframes flash{0%{opacity:0}15%{opacity:.9}100%{opacity:0}}
+/* p1/p3 mini chat */
+.mini{width:330px;border-radius:26px;background:var(--wa-bg);padding:16px;box-shadow:0 30px 60px -30px rgba(22,18,46,.5);display:flex;flex-direction:column;gap:10px}
+.mini .hd{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.85rem;padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,.08)}
+.mini .hd span{width:32px;height:32px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;font-size:.7rem}
+.mb{max-width:86%;padding:8px 10px;border-radius:12px;font-size:.8rem;background:#fff;align-self:flex-start;opacity:0;transform:translateY(10px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.mb.r{align-self:flex-end;background:var(--wa-out)}
+.panel.on .mb{animation:pop .5s forwards}
+.panel.on .mb:nth-of-type(2){animation-delay:.3s}.panel.on .mb:nth-of-type(3){animation-delay:1.2s}.panel.on .mb:nth-of-type(4){animation-delay:2.1s}.panel.on .mb:nth-of-type(5){animation-delay:3s}
+@keyframes pop{to{opacity:1;transform:none}}
+.mb .photo{width:100%;border-radius:10px;box-shadow:none;filter:saturate(.35)}
+.mb .photo .lbl{font-size:.9rem}
+.mb .photo.good{filter:none}
+.yn{display:flex;gap:8px;margin-top:8px}
+.yn span{flex:1;text-align:center;padding:8px;border-radius:10px;font-weight:700;font-size:.8rem;border:2px solid var(--violet);color:var(--violet)}
+.yn .yes{background:var(--violet);color:#fff}
+.panel.on .yn .yes{animation:press 1.6s 1.4s}
+@keyframes press{40%{transform:scale(.92);box-shadow:0 0 0 6px rgba(90,36,238,.25)}100%{transform:none}}
+/* p2 IG post */
+.post{width:330px;background:#fff;border-radius:20px;box-shadow:0 30px 60px -30px rgba(22,18,46,.5);overflow:hidden;color:#111}
+.post .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:700;font-size:.82rem}
+.post .hd span{width:32px;height:32px;border-radius:50%;padding:2px;background:var(--hot)}
+.post .hd span i{display:block;width:100%;height:100%;border-radius:50%;background:var(--ink);border:2px solid #fff}
+.post .photo{width:100%;border-radius:0;box-shadow:none;filter:saturate(.35);transition:filter 1s .3s}
+.panel.on .post .photo{filter:none}
+.post .acts{display:flex;gap:14px;padding:10px 14px 4px}
+.post .acts svg{width:24px;height:24px;fill:none;stroke:#111;stroke-width:2}
+.panel.on .post .acts svg:first-child{animation:heart 1s 1.2s forwards}
+@keyframes heart{50%{transform:scale(1.3)}100%{fill:#FF3D7F;stroke:#FF3D7F}}
+.post .likes{padding:0 14px;font-weight:700;font-size:.8rem}
+.post .cap{padding:4px 14px 14px;font-size:.78rem;line-height:1.4}
+.post .cap em{font-style:normal;color:#2A5ADB}
+/* p4/p5 map */
+.map{position:relative;width:400px;height:400px;border-radius:50%;overflow:hidden;background:#221C45}
+.map svg.streets{position:absolute;inset:0;width:100%;height:100%}
+.ring{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px;border-radius:50%;border:2px solid var(--pink);opacity:0}
+.panel.on .ring{animation:ring 3s infinite}
+.panel.on .ring:nth-child(3){animation-delay:1s}.panel.on .ring:nth-child(4){animation-delay:2s}
+@keyframes ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(4.6);opacity:0}}
+.pin{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 6px rgba(255,61,127,.3)}
+.pill{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:#fff;color:var(--ink);font-weight:700;font-size:.82rem;padding:10px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.dm{position:absolute;background:#fff;color:#111;font-size:.72rem;font-weight:700;padding:7px 10px;border-radius:12px;border-bottom-left-radius:3px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);opacity:0;white-space:nowrap}
+.panel.on .dm{animation:dm 4s infinite}
+@keyframes dm{0%{opacity:0;transform:translateY(10px) scale(.8)}12%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.5)}}
+.counter{position:absolute;left:50%;top:22px;transform:translateX(-50%);background:var(--hot);color:#fff;font-family:var(--display);font-weight:800;font-size:1.3rem;padding:8px 18px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* p6 report */
+.card{width:360px;background:#fff;border-radius:26px;padding:26px;box-shadow:0 30px 60px -30px rgba(22,18,46,.5);color:var(--ink)}
+.card .tag{font-size:.65rem;font-weight:700;letter-spacing:.12em;color:var(--violet);text-transform:uppercase}
+.card h4{font-family:var(--display);font-size:1.4rem;letter-spacing:-.02em;margin:4px 0 18px}
+.flow{display:grid;gap:10px}
+.flow div{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;border-radius:14px;background:var(--paper)}
+.flow div b{font-family:var(--display);font-weight:800;font-size:1.8rem;letter-spacing:-.04em}
+.flow div:last-child{background:var(--hot);color:#fff}
+.card .note{font-size:.8rem;color:var(--ink2);margin-top:14px}
+
+/* GAME */
+.game{display:grid;grid-template-columns:330px 1fr;gap:70px;align-items:center}
+.gbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.gbtns .btn{min-width:210px}
+.show-m{display:none}
+.gbtns .btn:disabled{opacity:.45;cursor:wait;transform:none}
+.gstatus{margin-top:18px;font-weight:700;color:var(--ink2)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:28px;max-width:560px}
+.week div{border-radius:14px;background:#fff;min-height:96px;padding:8px;font-size:.72rem;font-weight:700;color:var(--ink2);display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 0 rgba(22,18,46,.06)}
+.week i{display:block;flex:1;border-radius:9px;background:var(--paper2);transform:scale(.6);opacity:0;transition:.5s cubic-bezier(.3,1.4,.5,1)}
+.week i.on{transform:none;opacity:1}
+.gdone{margin-top:18px;font-family:var(--display);font-weight:800;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;line-height:1.1;min-height:1.2em}
+
+/* BOSS */
+.boss{background:var(--ink);color:var(--paper);overflow:hidden}
+.boss .eyebrow{color:#C3B2FF}
+.boss-grid{display:grid;grid-template-columns:1fr 330px;gap:70px;align-items:center}
+.boss-big{font-family:var(--display);font-weight:800;font-size:clamp(40px,5.6vw,80px);letter-spacing:-.04em;line-height:.95;margin-top:14px}
+.cmds{display:grid;gap:12px;margin-top:36px;max-width:540px}
+.cmd{display:flex;align-items:center;gap:14px;text-align:left;min-height:62px;padding:12px 20px;border-radius:18px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);font-weight:700;font-size:1rem;transition:.2s}
+.cmd:hover,.cmd[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.cmd svg{width:26px;height:26px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.cmd-hint{margin-top:16px;color:#8D88B3;font-size:.9rem}
+
+/* COMPARE */
+.compare{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:stretch}
+.rep-old{background:#E9E6E2;border-radius:28px;padding:34px;color:#77727F;font-size:.9rem}
+.rep-old h3,.rep-new h3{font-family:var(--display);font-size:1.4rem;letter-spacing:-.02em;margin-bottom:18px}
+.rep-old table{width:100%;border-collapse:collapse}
+.rep-old td{padding:9px 0;border-bottom:1px dashed #C9C4BE}
+.rep-old td:last-child{text-align:right;font-weight:700}
+.rep-old .q{margin-top:22px;font-family:var(--display);font-size:1.3rem;color:#5d5866}
+.rep-new{background:var(--hot);border-radius:28px;padding:34px;color:#fff}
+.rep-new .big{font-family:var(--display);font-weight:800;font-size:clamp(40px,5vw,72px);letter-spacing:-.05em;line-height:1}
+.rep-new .big span{display:block}
+.rep-new .big span:nth-child(2){opacity:.85}
+.rep-new .big span:nth-child(3){color:var(--ink)}
+.rep-new p{margin-top:18px;font-weight:700}
+
+/* PROMISES */
+.promises{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.promise{background:#fff;border-radius:26px;padding:30px;box-shadow:0 2px 0 rgba(22,18,46,.08)}
+.promise svg{width:44px;height:44px;stroke:var(--pink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.promise h3{font-family:var(--display);font-size:1.5rem;letter-spacing:-.02em;line-height:1.1;margin:16px 0 8px}
+.promise p{color:var(--ink2)}
+
+/* HOW */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.how-step{background:#fff;border-radius:28px;padding:34px 30px;box-shadow:0 2px 0 rgba(22,18,46,.08)}
+.how-step .n{width:72px;height:72px;border-radius:22px;background:var(--lilac);color:var(--violet);font-family:var(--display);font-weight:800;font-size:2.2rem;display:grid;place-items:center;margin-bottom:22px;transform:rotate(-6deg)}
+.how-step:nth-child(2) .n{background:#FFE3EC;color:var(--pink);transform:rotate(5deg)}
+.how-step:nth-child(3) .n{background:var(--ink);color:#fff}
+.how-step h3{font-family:var(--display);font-size:1.6rem;letter-spacing:-.02em;line-height:1.1;margin-bottom:10px}
+.how-step p{color:var(--ink2)}
+.how-step .t{display:inline-block;margin-top:16px;font-weight:700;font-size:.85rem;background:var(--paper);padding:6px 12px;border-radius:999px}
+
+/* PRICE */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ticket{position:relative;background:#fff;border-radius:26px;padding:34px 30px 30px;display:flex;flex-direction:column}
+.ticket.hot{background:var(--ink);color:#fff;transform:translateY(-14px)}
+.ticket .badge{position:absolute;top:-14px;left:30px;background:var(--hot);color:#fff;font-size:.72rem;font-weight:700;padding:6px 12px;border-radius:999px}
+.ticket h3{font-family:var(--display);font-size:1.7rem;letter-spacing:-.02em}
+.ticket .for{font-size:.9rem;opacity:.75;margin-top:4px;min-height:2.8em}
+.ticket .amt{font-family:var(--display);font-weight:800;font-size:3.2rem;letter-spacing:-.04em;line-height:1;margin-top:20px}
+.ticket .amt small{font-size:.32em;letter-spacing:0;font-weight:600}
+.ticket .was{font-size:.95rem;margin-top:8px;opacity:.85}
+.ticket .was s{opacity:.7}
+.ticket hr{border:0;border-top:2px dashed rgba(22,18,46,.2);margin:26px -30px 22px;position:relative;overflow:visible}
+.ticket.hot hr{border-top-color:rgba(255,255,255,.3)}
+.ticket hr::before,.ticket hr::after{content:"";position:absolute;top:-17px;width:32px;height:32px;border-radius:50%;background:var(--paper2)}
+.ticket hr::before{left:-16px}.ticket hr::after{right:-16px}
+.ticket ul{list-style:none;display:grid;gap:10px;font-size:.95rem;margin-bottom:26px}
+.ticket li{display:flex;gap:10px}
+.ticket li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.ticket.hot li::before{background-color:var(--pink)}
+.ticket .btn{margin-top:auto;width:100%}
+.ticket.hot .btn-ink{background:var(--hot);box-shadow:0 10px 0 -4px #B8235A}
+.budget-note{margin-top:34px;display:flex;gap:20px;align-items:center;background:#fff;border-radius:24px;padding:24px 28px;border:2px dashed rgba(22,18,46,.2)}
+.budget-note svg{flex:none;width:54px;height:54px;stroke:var(--violet);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.budget-note b{font-family:var(--display);font-size:1.25rem;letter-spacing:-.02em;display:block}
+.guarantee{margin-top:22px;display:flex;gap:26px;align-items:center;background:var(--ink);color:#fff;border-radius:28px;padding:30px 36px}
+.seal{flex:none;width:118px;height:118px;animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.guarantee h3{font-family:var(--display);font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;line-height:1.1}
+.guarantee p{color:#C9C5E6;margin-top:6px}
+.tax{text-align:center;font-size:.85rem;color:var(--ink2);margin-top:14px}
+
+/* FOUNDER */
+.founder{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--lilac);border-radius:32px;padding:44px}
+.founder .ph{width:170px;height:170px;border-radius:40px;object-fit:cover;transform:rotate(4deg);box-shadow:0 18px 40px -18px rgba(22,18,46,.6);border:6px solid #fff}
+.founder blockquote{font-family:var(--display);font-weight:600;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em;line-height:1.25}
+.founder cite{display:block;margin-top:16px;font-style:normal;font-weight:700;color:var(--ink2)}
+
+/* FAQ */
+.faq{max-width:900px}
+details{border-bottom:2px solid rgba(22,18,46,.12)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-family:var(--display);font-weight:600;font-size:clamp(21px,2vw,27px);letter-spacing:-.02em;line-height:1.2}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:1.6rem;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg);background:var(--pink)}
+details p{padding:0 70px 28px 0;color:var(--ink2);font-size:1.05rem}
+
+/* FINAL */
+.final{background:var(--ink);color:var(--paper);text-align:center;overflow:hidden}
+.final .eyebrow{color:#C3B2FF}
+.final h2{font-size:clamp(44px,7vw,110px);max-width:14ch;margin:20px auto 30px}
+.final>.wrap>p{color:#C9C5E6;font-size:1.15rem;max-width:30em;margin:0 auto 38px}
+.msgform{max-width:720px;margin:46px auto 0;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:34px}
+.msgform h3{font-family:var(--display);font-size:clamp(26px,3vw,38px);letter-spacing:-.02em;line-height:1.05;margin-bottom:6px;color:#fff}
+.msgform>p{color:#C9C5E6;margin-bottom:22px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.msgform label{display:block;font-weight:700;font-size:.9rem;color:#fff;margin-bottom:14px}
+.msgform input,.msgform select,.msgform textarea{display:block;width:100%;margin-top:8px;font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:2px solid transparent;border-radius:14px;padding:14px 16px;min-height:56px}
+.msgform textarea{min-height:120px;resize:vertical}
+.msgform input:focus,.msgform select:focus,.msgform textarea:focus{outline:none;border-color:var(--pink)}
+.msgform .btn{width:100%;margin-top:6px}
+.msgform .small{font-size:.82rem;color:#A9A4D0;margin-top:12px;text-align:center}
+.sibling{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;max-width:720px;margin:26px auto 0;text-align:left;border-radius:22px;padding:20px 24px;background:rgba(255,255,255,.06)}
+.sibling b{font-family:var(--display);font-size:1.2rem;color:#fff}
+.sibling span{color:#C9C5E6;font-size:.95rem;display:block}
+footer{background:var(--ink);color:#C9C5E6;padding:0 0 120px}
+footer .wrap{border-top:1px solid rgba(255,255,255,.12);padding-top:40px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;font-size:.95rem}
+footer b{color:#fff;font-family:var(--display);font-size:1.15rem;display:block;margin-bottom:10px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.mbar{display:none}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.vis{opacity:1;transform:none}
+html.still *,html.still *::before,html.still *::after{animation:none!important;transition-duration:.01ms!important}
+html.still .rv{opacity:1;transform:none}
+html.still .panel.on .mb,html.still .panel.on .dm{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;grid-template-areas:'top' 'ph' 'bot'}
+  .jgrid,.game,.boss-grid,.compare{grid-template-columns:1fr}
+  .jgrid .jstage-col{order:-1;justify-self:center}
+  .game .phone-col,.boss .phone-col{justify-self:center}
+  .boss .phone-col{order:2}
+  .sectors{grid-template-columns:repeat(2,1fr)}
+  .how,.prices,.promises{grid-template-columns:1fr}
+  .ticket.hot{transform:none}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  .navlinks a:not(.btn){display:none}
+  .navlinks .btn{min-height:46px;padding:0 1.1em;font-size:.85rem}
+  .online span{display:none}
+  .hide-m{display:none}.show-m{display:inline}
+  .logo small{display:none}.logo b{font-size:1rem}
+  .a11y .wrap>span{display:none}.a11y .wrap{justify-content:center}
+  .hero{padding-bottom:60px}
+  .hero h1{font-size:clamp(40px,11.5vw,60px)}
+  .lead{font-size:1.02rem}
+  .cta-row .btn{width:100%}
+  .ph-stage{min-height:580px;margin:6px 0 24px}
+  .phone{width:280px;height:560px}
+  .sec{padding:84px 0}
+  .sectors{gap:10px}
+  .sector{padding:18px 16px;min-height:130px}
+  .sector b{font-size:1.1rem}.sector small{display:none}
+  .sector[aria-pressed="true"]::after{content:"✓";right:12px;top:12px}
+  .jstage{width:330px;height:440px}
+  .photo{width:220px}
+  .cam{width:260px;height:380px}.cam .photo{width:200px}
+  .mini,.post{width:300px}
+  .map{width:320px;height:320px}
+  .card{width:320px;padding:22px}
+  .jchips{gap:8px;margin-bottom:24px}
+  .jchip{min-height:44px;padding:0 12px;font-size:.78rem}
+  .week{gap:5px}.week div{min-height:80px;font-size:.62rem;padding:6px}
+  .gbtns .btn{width:100%;min-width:0}
+  .founder{grid-template-columns:1fr;padding:30px}
+  .founder .ph{width:130px;height:130px}
+  .guarantee,.budget-note{flex-direction:column;text-align:center;padding:26px 22px}
+  details p{padding-right:0}
+  .frow{grid-template-columns:1fr}
+  .msgform{padding:24px 20px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(247,241,236,.94);backdrop-filter:blur(8px);border-top:1px solid rgba(22,18,46,.1)}
+  .mbar .btn{width:100%}
+  .marquee .track{font-size:1.15rem}
+}
+
+/* SITEBAR: Ben Dijital site menüsü (tüm alt sayfalarda aynı) */
+.sitebar{background:var(--ink);color:#fff;position:relative;z-index:30;font-family:var(--body)}
+.sitebar .wrap{display:flex;align-items:center;gap:6px;min-height:44px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.sitebar .wrap::-webkit-scrollbar{display:none}
+.sitebar a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:999px;color:#C9CBE6;text-decoration:none;font-weight:700;font-size:.78rem;letter-spacing:.01em;transition:background .2s,color .2s}
+.sitebar a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.sitebar a.home{color:#fff;background:#2A2E55;margin-right:auto;position:sticky;left:0;z-index:1;box-shadow:10px 0 10px -4px var(--ink)}
+.sitebar a.home::before{content:"←";font-weight:700}
+.sitebar a[aria-current="page"]{background:var(--violet);color:#fff}
+.sitebar .lbl{flex:none;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#8A8EB8;font-weight:700;margin-right:4px}
+@media (max-width:640px){.sitebar .lbl,.sitebar .hl{display:none}.sitebar .wrap{gap:4px}.sitebar a{padding:0 11px;font-size:.76rem}}
+</style>
+<style>.a11y{display:none!important}</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></symbol>
+</defs></svg>
+
+<div class="sitebar"><div class="wrap" role="navigation" aria-label="Ben Dijital site menüsü"><a class="home" href="https://www.bendijital.com" target="_top">Ana sayfa</a><span class="lbl">Ekip:</span><a href="https://www.bendijital.com/dijital-sekreter" target="_top">Dijital Sekreter</a><a href="https://www.bendijital.com/dijital-pazarlamaci" target="_top" aria-current="page">Dijital Pazarlamacı</a><a href="https://velitakip.bendijital.com" target="_top">Veli Takip</a></div></div>
+<div class="a11y"><div class="wrap"><span>Okumayı kolaylaştırın:</span><button id="bigBtn" aria-pressed="false">Aa Büyük yazı</button><button id="stillBtn" aria-pressed="false">Hareketi durdur</button></div></div>
+<nav><div class="wrap">
+  <a class="logo" href="https://www.bendijital.com" target="_top" aria-label="Ben Dijital ana sayfa"><img class="logo-img" src="data:image/webp;base64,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" alt="Ben Dijital logosu"><span><b>Dijital Pazarlamacı</b><small>Ben Dijital Ekip'ten</small></span></a>
+  <div class="navlinks">
+    <span class="online"><i></i><span>Pazarlamacı iş başında</span></span>
+    <a href="#yolculuk">Nasıl çalışır?</a><a href="#fiyat">Fiyatlar</a><a href="#sorular">Sorular</a>
+    <a class="btn btn-ink wa-link" href="#" target="_blank" rel="noopener"><span class="hide-m">Hemen konuşalım</span><span class="show-m">Konuşalım</span></a>
+  </div>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero" id="ust">
+  <div class="wrap">
+    <div class="h-top">
+      <span class="eyebrow">Dijital Pazarlamacı · Sosyal medya ve reklam</span>
+      <h1 class="disp">
+        <span class="l1">Dükkânınız harika.</span>
+        <span class="l2">Instagram'ınız <span class="days" id="days">147</span> gün önce kalmış.</span>
+        <span class="l3 hotx">Bugünden itibaren değil.</span>
+      </h1>
+    </div>
+    <div class="h-bot">
+      <p class="lead">Siz dükkânda bir fotoğraf çekip WhatsApp'tan atın. <strong>Dijital Pazarlamacı</strong> onu güzel bir gönderiye çevirsin, onayınızla paylaşsın, isterseniz reklamını yapsın. Pazartesi sabahı da size söylesin: <strong>Verdiğiniz para kaç müşteri getirdi?</strong></p>
+      <div class="cta-row">
+        <button class="btn btn-hot" id="heroBtn">Vitrini canlandırın</button>
+        <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp'tan yazın</a>
+      </div>
+      <div class="trust"><span>Onayınız olmadan paylaşım yok</span><span>Reklam parası sizin hesabınızda</span><span>Kurulumu biz yaparız</span></div>
+    </div>
+    <div class="ph-stage" aria-label="Örnek Instagram profili">
+      <div class="blob"></div>
+      <div class="phone"><div class="screen">
+        <div class="ig">
+          <div class="ig-top"><div class="ig-av"><span id="igAv">İŞ</span></div>
+            <div class="ig-stats"><div><b id="igPosts">12</b>gönderi</div><div><b>840</b>takipçi</div><div><b>210</b>takip</div></div></div>
+          <div class="ig-name" id="igName">isletmeniz</div>
+          <div class="ig-bio" id="igBio">Randevu ve bilgi için WhatsApp 👇</div>
+          <div class="ig-last" id="igLast">Son gönderi: 147 gün önce</div>
+          <div class="ig-grid" id="igGrid"></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<!-- SECTORS -->
+<section class="sec" id="is">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">Önce sizi tanıyalım</span><h2 class="disp">Siz ne iş yapıyorsunuz?</h2><p>Birini seçin. Aşağıdaki gönderiler, reklamlar ve örnekler sizin işinize göre yeniden hazırlansın.</p></div>
+    <div class="sectors rv" id="sectors" role="group" aria-label="Sektör seçimi"></div>
+    <p class="sector-note" id="sectorNote" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="sec journey" id="yolculuk">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:30px"><span class="eyebrow">Bir fotoğrafın yolculuğu</span><h2 class="disp" style="font-size:clamp(32px,4.2vw,58px)">Telefonunuzdaki bir fotoğraftan, kapınızdaki müşteriye.</h2></div>
+    <div class="jchips" id="jchips" role="group" aria-label="Yolculuğun adımları"></div>
+    <div class="jgrid">
+      <div>
+        <div class="fade" id="jText">
+          <div class="jnum" id="jNum">01<small>/07</small></div>
+          <h3 class="step-h" id="jH"></h3>
+          <p class="step-p" id="jP"></p>
+        </div>
+        <div class="progress"><i id="jProg"></i></div>
+        <div class="jctrl"><button id="jPause" aria-pressed="false">Durdur</button><button id="jNext">Sonraki adım →</button></div>
+      </div>
+      <div class="jstage-col"><div class="jstage" id="jStage">
+        <div class="panel" data-p="0"><div class="cam"><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span><div class="ph-slot"></div><span class="shut"></span><span class="flash"></span></div></div>
+        <div class="panel" data-p="1"><div class="mini"><div class="hd"><span>DP</span>Dijital Pazarlamacım</div><div class="mb r"><div class="ph-slot"></div><div style="margin-top:6px">Bunu paylaş</div></div><div class="mb">Aldım! 2 dakikaya hazır ✍️</div></div></div>
+        <div class="panel" data-p="2"><div class="post"><div class="hd"><span><i></i></span><b class="handle">isletmeniz</b></div><div class="ph-slot"></div><div class="acts"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><svg viewBox="0 0 24 24"><path d="M22 3 11 13M22 3l-7 18-4-8-8-4 19-6Z"/></svg></div><div class="likes">128 beğeni</div><div class="cap" id="jCap"></div></div></div>
+        <div class="panel" data-p="3"><div class="mini"><div class="hd"><span>DP</span>Dijital Pazarlamacım</div><div class="mb"><div class="ph-slot good"></div><div style="margin-top:6px"><b>Hazır!</b> Paylaşayım mı?</div><div class="yn"><span class="yes">Evet</span><span>Hayır</span></div></div><div class="mb r">Evet</div><div class="mb">Paylaşıldı ✓ Instagram + Facebook</div></div></div>
+        <div class="panel" data-p="4"><div class="map"><svg class="streets" viewBox="0 0 400 400" aria-hidden="true"><g stroke="#3A3368" stroke-width="10" fill="none"><path d="M0 120H400M0 260H400M0 340H400M110 0V400M250 0V400M330 0V400M0 40 400 210"/></g><g fill="#2C2557"><rect x="130" y="140" width="100" height="100" rx="8"/><rect x="20" y="140" width="70" height="100" rx="8"/><rect x="270" y="280" width="40" height="40" rx="6"/><rect x="130" y="280" width="100" height="40" rx="8"/></g></svg><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="pin"></span><span class="pill">1.000 ₺ · 7 gün · 3 km çevre</span></div></div>
+        <div class="panel" data-p="5"><div class="map"><svg class="streets" viewBox="0 0 400 400" aria-hidden="true"><g stroke="#3A3368" stroke-width="10" fill="none"><path d="M0 120H400M0 260H400M0 340H400M110 0V400M250 0V400M330 0V400M0 40 400 210"/></g></svg><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="pin"></span><span class="counter" id="jCount">0 mesaj</span><div id="dms"></div></div></div>
+        <div class="panel" data-p="6"><div class="card"><span class="tag">Örnek karne</span><h4>Geçen haftanın reklamı</h4><div class="flow"><div><span>Harcanan</span><b>1.000 ₺</b></div><div><span>Size yazan</span><b>38 kişi</b></div><div><span>Alınan randevu</span><b>11</b></div></div><p class="note">Mesaj başına maliyet: 26 ₺. En iyi giden gönderi: cumartesi duyurusu.</p></div></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GAME -->
+<section class="sec" id="oyun">
+  <div class="wrap game">
+    <div class="phone-col"><div class="phone"><div class="screen">
+      <div class="wa-head"><div class="av">DP</div><div><b>Dijital Pazarlamacım</b><small>size öneri hazırladı</small></div></div>
+      <div class="msgs" id="gMsgs" aria-live="polite"></div>
+      <div class="wa-input"><div>Mesaj</div><span><svg viewBox="0 0 24 24"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></span></div>
+    </div></div></div>
+    <div>
+      <span class="eyebrow rv">Kontrol sizde</span>
+      <h2 class="disp rv" style="font-size:clamp(38px,5.4vw,76px);margin-top:14px">Bir dakikalığına patron siz olun.</h2>
+      <p class="rv" style="font-size:1.12rem;color:var(--ink2);margin-top:18px;max-width:30em">Pazarlamacı bu haftanın gönderilerini öneriyor. Beğenirseniz "Evet", beğenmezseniz "Hayır" deyin. Bakalım haftayı kaç saniyede bitireceksiniz.</p>
+      <div class="gbtns"><button class="btn btn-hot" id="gYes">Evet, paylaş</button><button class="btn btn-line" id="gNo">Hayır, başka öner</button></div>
+      <p class="gstatus" id="gStatus">0 / 3 gönderi onaylandı</p>
+      <div class="week" id="week"></div>
+      <p class="gdone" id="gDone" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- BOSS -->
+<section class="sec boss" id="patron">
+  <div class="wrap boss-grid">
+    <div>
+      <span class="eyebrow rv">Patron hattı</span>
+      <p class="boss-big rv">Reklamı da<br>mesajla verin.</p>
+      <p class="rv" style="margin-top:22px;font-size:1.12rem;color:#C9C5E6;max-width:30em">Reklam paneli, hedef kitle ayarları, grafikler yok. Ne istediğinizi yazın ya da sesli söyleyin; Pazarlamacı hazırlar, sizden onay alır.</p>
+      <div class="cmds rv" id="cmds"></div>
+      <p class="cmd-hint">↑ Birine dokunun, Pazarlamacı'nın nasıl cevap verdiğini görün.</p>
+    </div>
+    <div class="phone-col"><div class="phone"><div class="screen">
+      <div class="wa-head"><div class="av">DP</div><div><b>Dijital Pazarlamacım</b><small>her zaman çevrimiçi</small></div></div>
+      <div class="msgs" id="bossMsgs" aria-live="polite"></div>
+      <div class="wa-input"><div>Talimat yazın…</div><span><svg viewBox="0 0 24 24"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></span></div>
+    </div></div></div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="sec" id="karne">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">Ajansın vermediği rapor</span><h2 class="disp">Beğeni değil, müşteri sayıyoruz.</h2><p>Çoğu rapor sizi rakamlara boğar. Bizim karnemiz tek bir soruya cevap verir: Verdiğiniz para kaç müşteri getirdi?</p></div>
+    <div class="compare rv">
+      <div class="rep-old"><h3>Klasik ajans raporu</h3><table>
+        <tr><td>Erişim</td><td>12.400</td></tr><tr><td>Gösterim</td><td>31.870</td></tr><tr><td>Etkileşim oranı</td><td>%4,2</td></tr><tr><td>Tıklama başı maliyet</td><td>3,18 ₺</td></tr><tr><td>Beğeni</td><td>340</td></tr></table>
+        <p class="q">"Yani… iyi mi gitti?"</p></div>
+      <div class="rep-new"><h3>Dijital Pazarlamacı karnesi</h3><div class="big"><span>1.000 ₺</span><span>→ 38 mesaj</span><span>→ 11 randevu</span></div><p>Mesajları Dijital Sekreter karşıladığı için, reklamın getirdiği müşteriyi gerçekten sayabiliyoruz. (Örnek rakamlar.)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISES -->
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="promises rv">
+      <div class="promise"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-3h4l2 3"/></svg><h3>Gerçek fotoğraf, gerçek dükkân</h3><p>Sizin çektiğiniz fotoğrafları güzelleştiririz. Yapay zekâyla olmayan bir ürün ya da olmayan bir mekân üretmeyiz.</p></div>
+      <div class="promise"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><h3>Onayınız olmadan yayın yok</h3><p>Her gönderi ve her reklam önce telefonunuza gelir. "Evet" demediğiniz hiçbir şey paylaşılmaz.</p></div>
+      <div class="promise"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg><h3>Reklam parası sizin hesabınızda</h3><p>Reklam bütçesi kendi reklam hesabınızdan, kendi kartınızla doğrudan Meta'ya ödenir. Paranız bizim elimizden geçmez.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">Kurulum</span><h2 class="disp">Hesapları biz bağlarız.</h2><p>Instagram'ınız yoksa ya da yarım kaldıysa sorun değil. Teknik işlerin hepsi bizde.</p></div>
+    <div class="how rv">
+      <div class="how-step"><div class="n">1</div><h3>Hesaplarınızı kuralım</h3><p>Instagram profesyonel hesabınızı, Facebook sayfanızı ve reklam hesabınızı açar ya da düzenleriz. Şifrenizi bizimle paylaşmanız gerekmez.</p><span class="t">1-2 gün</span></div>
+      <div class="how-step"><div class="n">2</div><h3>Tarzınızı öğrenelim</h3><p>Nasıl konuştuğunuzu, neyi öne çıkarmak istediğinizi dinleriz. Pazarlamacı sizin üslubunuzla yazar.</p><span class="t">30 dakikalık görüşme</span></div>
+      <div class="how-step"><div class="n">3</div><h3>Siz fotoğraf atın</h3><p>Artık tek işiniz arada bir fotoğraf atmak ve "Evet" demek. Gerisini Pazarlamacı yapar.</p><span class="t">Haftada birkaç dakika</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="sec" id="fiyat" style="background:var(--paper2)">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">Fiyatlar</span><h2 class="disp">Bir ajansın değil, bir çalışanın maliyetinden de az.</h2><p>Aylık sabit ücret. Reklam bütçesini siz belirlersiniz ve doğrudan Meta'ya ödersiniz.</p></div>
+    <div class="prices rv">
+      <div class="ticket">
+        <h3>İçerik</h3><p class="for">Instagram'ı canlı tutmak isteyen işletmeler için</p>
+        <div class="amt">2.990 ₺<small> /ay</small></div><p class="was">Reklam yönetimi yok</p><hr>
+        <ul><li>Haftada 3 gönderi ve hikâye</li><li>Fotoğrafınızdan hazır gönderi</li><li>Onayınızla Instagram + Facebook paylaşımı</li><li>Özel gün takvimi</li><li>Yorum ve mesajlara cevap</li></ul>
+        <a class="btn btn-ink wa-link" data-msg="İçerik paketi hakkında bilgi almak istiyorum." href="#" target="_blank" rel="noopener">Bu paketi konuşalım</a>
+      </div>
+      <div class="ticket">
+        <h3>Büyüme</h3><p class="for">Reklamla yeni müşteri getirmek isteyenler için</p>
+        <div class="amt">4.990 ₺<small> /ay</small></div><p class="was">+ reklam bütçesi (size ait)</p><hr>
+        <ul><li>İçerik paketindeki her şey</li><li>Reklamların kurulumu ve takibi</li><li>"Durduralım mı, artıralım mı?" önerileri</li><li>Pazartesi reklam karnesi</li><li>Patron hattı: mesajla ya da sesle yönetin</li></ul>
+        <a class="btn btn-ink wa-link" data-msg="Büyüme paketi hakkında bilgi almak istiyorum." href="#" target="_blank" rel="noopener">Bu paketi konuşalım</a>
+      </div>
+      <div class="ticket hot">
+        <span class="badge">En avantajlı · %20 indirim</span>
+        <h3>Dijital Ekip</h3><p class="for">Pazarlamacı müşteri getirsin, Sekreter karşılasın</p>
+        <div class="amt">6.790 ₺<small> /ay</small></div><p class="was"><s>8.480 ₺</s> yerine</p><hr>
+        <ul><li>Büyüme paketi (Pazarlamacı)</li><li>Profesyonel paket (Sekreter)</li><li>Reklamdan gelen mesaja anında cevap</li><li>Reklamın getirdiği randevu sayısı</li><li>Tek numara, tek rapor</li></ul>
+        <a class="btn btn-ink wa-link" data-msg="Dijital Ekip paketi hakkında bilgi almak istiyorum." href="#" target="_blank" rel="noopener">Ekibi konuşalım</a>
+      </div>
+    </div>
+    <div class="budget-note rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Reklama ne kadar ayırmalıyım?</b>Küçük bir bütçeyle başlayıp karneye bakarak karar vermenizi öneririz. Bütçeyi istediğiniz zaman bir mesajla artırır, azaltır ya da durdurursunuz.</div></div>
+    <div class="guarantee rv">
+      <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#FF3D7F"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><circle cx="60" cy="60" r="58" fill="url(#hg)"/><text font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="11.5" fill="#fff" letter-spacing="2.2"><textPath href="#circ">MEMNUNİYET GARANTİSİ • İLK AY • </textPath></text><text x="60" y="70" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="30" fill="#fff">%100</text></svg>
+      <div><h3>İlk ay memnun kalmazsanız, aylık ücretinizi iade ediyoruz.</h3><p>Reklam bütçesi Meta'ya doğrudan ödendiği için iadeye dahil değildir; bizim ücretimizin tamamı iade edilir.</p></div>
+    </div>
+    <p class="tax">Fiyatlara KDV dahil değildir. Reklam bütçesi fiyatlara dahil değildir.</p>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="sec" style="padding-bottom:40px">
+  <div class="wrap"><div class="founder rv">
+    <img class="ph" src="data:image/webp;base64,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" alt="Kübra Kolaç">
+    <div><blockquote>“Esnafın en çok sorduğu soru şu: Bu reklama verdiğim para geri geliyor mu? Dijital Pazarlamacı'yı bu soruya her pazartesi net bir cevap verebilmek için kurdum.”</blockquote><cite>Kübra Kolaç · Ben Dijital kurucusu, Serdivan / Sakarya</cite></div>
+  </div></div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="sorular">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">Akla takılanlar</span><h2 class="disp">Sormaya çekindiğiniz her şey.</h2></div>
+    <div class="faq rv">
+      <details><summary>Instagram hesabım yok ya da hiç kullanmadım.</summary><p>Sorun değil. Hesabınızı biz açar, profilinizi düzenleriz. Sizin bilmeniz gereken tek şey WhatsApp'tan fotoğraf atmak.</p></details>
+      <details><summary>Fotoğraf çekmeyi bilmiyorum, telefonum da eski.</summary><p>Pazarlamacı ışığı, kadrajı ve rengi düzeltir. Kurulumda size dükkânınızda nasıl iyi fotoğraf çekeceğinizi de birkaç dakikada gösteririz.</p></details>
+      <details><summary>Beğenmediğim bir şey paylaşılır mı?</summary><p>Hayır. Her gönderi ve her reklam önce size gelir. "Evet" demediğiniz hiçbir şey yayınlanmaz. "Hayır" derseniz yenisini önerir.</p></details>
+      <details><summary>Şifremi sizinle paylaşmam gerekiyor mu?</summary><p>Hayır. Meta'nın kendi işletme ayarlarıyla bize sadece gereken yetkiyi verirsiniz. İstediğiniz an bu yetkiyi geri alabilirsiniz.</p></details>
+      <details><summary>Reklama ne kadar para vermeliyim?</summary><p>Bu sizin kararınız. Küçük bir bütçeyle başlayıp ilk karnelere bakmanızı öneririz. Bütçe kendi kartınızdan doğrudan Meta'ya ödenir.</p></details>
+      <details><summary>Dijital Sekreter'den farkı ne?</summary><p>Pazarlamacı müşteri getirir: gönderi, reklam, yorum. Sekreter gelen müşteriye cevap verir: WhatsApp, randevu, hatırlatma. İkisini birlikte alırsanız "Dijital Ekip" paketiyle %20 indirimli olur.</p></details>
+      <details><summary>Sözleşme var mı? İstediğim zaman bırakabilir miyim?</summary><p>Aylık çalışırız. İstediğiniz ay bırakabilirsiniz. İlk ay memnun kalmazsanız aylık ücretimizi iade ederiz.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="sec final">
+  <div class="wrap">
+    <span class="eyebrow">Son bir şey</span>
+    <h2 class="disp">Yarın dükkânda bir fotoğraf çekin. <span class="hotx">Gerisi bizde.</span></h2>
+    <p>Bize yazın, işinizi dinleyelim ve ilk haftanın gönderilerini birlikte planlayalım.</p>
+    <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener" style="min-height:68px;font-size:1.15rem;padding:0 2em"><svg><use href="#i-wa"/></svg>WhatsApp'tan yazın</a>
+    <form class="msgform" id="msgform" onsubmit="return false">
+      <h3>Ya da bize yazın, size dönelim.</h3>
+      <p>Üç kutuyu doldurun. Gönder'e bastığınızda WhatsApp açılır, mesajınız hazır yazılmış olur.</p>
+      <div class="frow"><label>Adınız<input id="fName" type="text" placeholder="Örn: Mehmet Yılmaz" autocomplete="name"></label><label>İşiniz<select id="fBiz"></select></label></div>
+      <label>Mesajınız<textarea id="fMsg" placeholder="Örn: Instagram'ı hiç güncelleyemiyorum, reklam da denemek istiyorum."></textarea></label>
+      <a class="btn btn-wa" id="fSend" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Mesajı WhatsApp'tan gönderin</a>
+      <p class="small">Genelde aynı gün içinde dönüş yapıyoruz.</p>
+    </form>
+    <div class="sibling"><div><b>Kardeşi: Dijital Sekreter</b><span>Reklamdan gelen mesajlara 7/24 cevap veren, randevu yazan sekreter.</span></div><a class="btn btn-line" href="https://www.bendijital.com" target="_top" style="color:#fff;min-height:50px">Tanıyın →</a></div>
+  </div>
+</section>
+<footer><div class="wrap">
+  <div><a class="logo" href="https://www.bendijital.com" target="_top" aria-label="Ben Dijital ana sayfa"><img class="logo-img" src="data:image/webp;base64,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" alt="Ben Dijital logosu"><span><b style="margin:0">Ben Dijital</b><small style="color:#C9C5E6">Dijital Ekip</small></span></a><p style="margin-top:16px;max-width:24em">İşletmelere müşteri getiren ve onları karşılayan dijital bir ekip kuruyoruz.</p></div>
+  <div><b>İletişim</b><a class="wa-link" href="#" target="_blank" rel="noopener">0541 146 65 21 (WhatsApp)</a><br><a href="mailto:fatmakubrakolac@gmail.com">fatmakubrakolac@gmail.com</a><br>Serdivan / Sakarya</div>
+  <div><b>Ekip</b><a href="https://www.bendijital.com" target="_top">Ana sayfa</a><br><a href="https://www.bendijital.com/dijital-sekreter" target="_top">Dijital Sekreter</a><br><a href="https://www.bendijital.com/dijital-pazarlamaci" target="_top">Dijital Pazarlamacı</a><br><a href="https://velitakip.bendijital.com" target="_top">Veli Takip</a><br><br><b>Takip edin</b><a href="https://www.instagram.com/bendijitalcom" target="_blank" rel="noopener">Instagram · @bendijitalcom</a><br><a href="https://www.bendijital.com" target="_top">bendijital.com</a></div>
+</div></footer>
+<div class="mbar"><a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp'tan yazın</a></div>
+
+<script>
+(function(){
+const PHONE='905411466521',BASE='Merhaba, Dijital Pazarlamacı hakkında bilgi almak istiyorum.';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still){document.documentElement.classList.add('still');$('#stillBtn').setAttribute('aria-pressed','true');$('#stillBtn').textContent='Hareketi aç'}
+const wait=ms=>new Promise(r=>setTimeout(r,still?Math.min(ms,120):ms));
+const COLORS=['linear-gradient(135deg,#5A24EE,#9B6BFF)','linear-gradient(135deg,#FF3D7F,#FF8A3D)','linear-gradient(135deg,#16122E,#3E3478)','linear-gradient(135deg,#FF8A3D,#FFC24D)','linear-gradient(135deg,#1FAF5A,#7DDB9E)','linear-gradient(135deg,#C21D5C,#5A24EE)'];
+const ICON={
+ emlak:'<svg viewBox="0 0 48 48"><path d="M6 22 24 7l18 15"/><path d="M11 18v23h26V18"/><circle cx="24" cy="27" r="4"/><path d="M24 31v6m0-3h3"/></svg>',
+ guzellik:'<svg viewBox="0 0 48 48"><circle cx="13" cy="35" r="6"/><circle cx="35" cy="35" r="6"/><path d="M17 31 38 6M31 31 10 6"/></svg>',
+ klinik:'<svg viewBox="0 0 48 48"><path d="M24 11c-3-3-11-4-13 3-2 6 1 11 2 16 1 6 2 12 5 12 3 0 3-9 6-9s3 9 6 9 4-6 5-12c1-5 4-10 2-16-2-7-10-6-13-3Z"/></svg>',
+ okul:'<svg viewBox="0 0 48 48"><path d="M6 20 24 10l18 10-18 10Z"/><path d="M13 24v10c6 5 16 5 22 0V24"/><path d="M42 20v12"/></svg>',
+ usta:'<svg viewBox="0 0 48 48"><path d="M29 8a9 9 0 0 0-8 12L8 33a4 4 0 0 0 6 6l13-13a9 9 0 0 0 12-8l-6 2-4-4 2-6a9 9 0 0 0-2-2Z"/></svg>',
+ genel:'<svg viewBox="0 0 48 48"><path d="M7 19 10 8h28l3 11"/><path d="M7 19c0 4 7 4 8 0 1 4 8 4 9 0 1 4 8 4 9 0 1 4 8 4 8 0"/><path d="M10 23v18h28V23"/><path d="M20 41V31h8v10"/></svg>'
+};
+const S={
+ genel:{label:'Diğer işler',hint:'Her türlü yerel işletme',av:'İŞ',handle:'isletmeniz',photo:'Bugün dükkânda',
+  cap:'Bugün dükkânda yeni bir gün. Bu hafta için randevular açık, mesaj atın 👇 <em>#yerelişletme</em>',
+  tiles:['Yeni','Kampanya','Ekibimiz','Yorumlar','Bugün','Hafta sonu','Teşekkürler','Randevu','Duyuru'],
+  props:[['Ekibimizle tanışın','Bu hafta sizi tanıtan bir gönderi: ekibiniz ve dükkânınız.'],['Hafta sonu kampanyası','Cumartesiye özel duyuru, hikâyeyle birlikte.'],['Müşterimizden teşekkür','Gelen güzel bir yorumu paylaşalım.'],['Bu hafta yeni saatler','Çalışma saatlerinizi hatırlatan kısa bir gönderi.'],['Perde arkası','Dükkânda bir günün kısa hikâyesi.']]},
+ emlak:{label:'Emlak',hint:'Danışman ve emlak ofisleri',av:'EO',handle:'emlakofisiniz',photo:'Yeni ilan',
+  cap:'Merkezde 3+1, 135 m², otoparklı ve asansörlü. Cumartesi gösterim için mesaj atın 👇 <em>#satılıkdaire</em>',
+  tiles:['Yeni ilan','3+1 · 135 m²','Kiralık','Satıldı ✓','Bölge rehberi','Kredi notları','Gösterim günü','Haftanın evi','Yorumlar'],
+  props:[['Yeni ilan: merkezde 3+1','Fotoğraflar, metrekare ve gösterim günü tek gönderide.'],['Satıldı! Teşekkürler Yılmaz ailesi','Güven veren bir "satıldı" gönderisi.'],['Ev alırken sorulacak 5 soru','Takipçiye faydalı, kaydedilen bir gönderi.'],['Bu hafta açık gösterim','Cumartesi için gösterim duyurusu.'],['Mahalle rehberi','Bölgenin okulları, parkları, ulaşımı.']]},
+ guzellik:{label:'Kuaför ve Güzellik',hint:'Salon, berber, güzellik merkezi',av:'SL',handle:'salonunuz',photo:'Bugünün işi',
+  cap:'Bugünün işi: balyaj ✨ Cumartesi için 2 yerimiz kaldı, mesaj atın 👇 <em>#balyaj</em>',
+  tiles:['Önce / Sonra','Balyaj','Gelin başı','Cumartesi %15','Yeni ekip','Saç bakımı','Randevu','Yorumlar','Kampanya'],
+  props:[['Önce / sonra: bugünün balyajı','En çok etkileşim alan gönderi türü.'],['Cumartesi için son 2 yer','Boş saatleri dolduracak kısa bir duyuru.'],['Boya sonrası 3 bakım önerisi','Takipçiye faydalı, kaydedilen bir gönderi.'],['Gelin başı provası','Düğün sezonuna özel bir gönderi.'],['Ekibimizle tanışın','Salonunuzun güler yüzlerini tanıtalım.']]},
+ klinik:{label:'Klinik',hint:'Diş, diyetisyen, fizyoterapi',av:'KL',handle:'kliniginiz',photo:'Kliniğimiz',
+  cap:'Gülüşünüz bizim için önemli. Diş taşı temizliği için bu hafta randevu açık 👇 <em>#ağızvedişsağlığı</em>',
+  tiles:['Gülüş','Ekibimiz','Kontrol','Bilgi','Teknoloji','Yorumlar','Randevu','Hijyen','Soru-cevap'],
+  props:[['Ekibimizle tanışın','Hekiminizi ve ekibinizi tanıtan güven veren bir gönderi.'],['Diş taşı temizliği nedir?','Sık sorulan bir soruya sade bir cevap.'],['6 ayda bir kontrol','Hatırlatma niteliğinde bilgilendirici gönderi.'],['Bu hafta randevu açık','Boş saatleri duyuran kısa paylaşım.'],['Sterilizasyon nasıl yapılır?','Hijyene dair güven veren perde arkası.']]},
+ okul:{label:'Okul ve Kreş',hint:'Anaokulu, kreş, kurs merkezi',av:'OK',handle:'okulunuz',photo:'Bugünün atölyesi',
+  cap:'Bugün atölyede renkleri karıştırdık 🎨 Yeni dönem kayıtlarımız devam ediyor, okul gezisi için yazın 👇 <em>#anaokulu</em>',
+  tiles:['Atölye','Kayıt','Etkinlik','Bahçe','Menü','Ekibimiz','Gezi','Veliler','Takvim'],
+  props:[['Bugünün atölyesi: renkler','Velilerin en sevdiği türden bir gönderi.'],['Yeni dönem kayıtları açık','Okul gezisi çağrısıyla birlikte.'],['Velilerimizden teşekkür','Güven veren bir veli yorumu.'],['Haftalık menümüz','Velilerin kaydettiği faydalı bir gönderi.'],['Öğretmenlerimizle tanışın','Ekibinizi sıcak bir dille tanıtalım.']]},
+ usta:{label:'Usta ve Servis',hint:'Kombi, klima, tadilat, oto',av:'SV',handle:'servisiniz',photo:'Bugünkü iş',
+  cap:'Kış gelmeden kombi bakımı! Bu hafta için randevu açık, mesaj atın 👇 <em>#kombibakımı</em>',
+  tiles:['Bakım','Önce / Sonra','İpucu','Ekip','Kampanya','Garanti','Randevu','Yorumlar','Acil'],
+  props:[['Kış öncesi kombi bakımı','Sezonun en çok aranan hizmeti.'],['Bugünkü iş: önce / sonra','Ustalığınızı gösteren bir gönderi.'],['Faturayı düşüren 3 ipucu','Takipçiye faydalı, paylaşılan bir gönderi.'],['Hafta sonu acil servis','Acil durumlar için güven veren duyuru.'],['Müşterimizden yorum','Memnun bir müşterinin sözleri.']]}
+};
+const ORDER=['emlak','guzellik','klinik','okul','usta','genel'];
+let cur='genel';
+
+function setLinks(){
+  $$('.wa-link').forEach(a=>{const ex=a.dataset.msg?' '+a.dataset.msg:'';const sec=cur!=='genel'?' ('+S[cur].label+')':'';a.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(BASE+sec+ex)});
+}
+function photoHTML(cls){return `<div class="photo ${cls||''}" style="background:${COLORS[ORDER.indexOf(cur)%COLORS.length]}">${ICON[cur]}<span class="lbl">${S[cur].photo}</span></div>`}
+
+/* ---------- CHAT ---------- */
+function bars(){let s='';for(let i=0;i<22;i++)s+=`<span style="height:${4+Math.round(Math.abs(Math.sin(i*1.7))*14)}px"></span>`;return s}
+function bubble(box,m){
+  const d=document.createElement('div');
+  if(m.f==='post'){d.className='b cus post';d.innerHTML=`<div class="pimg" style="background:${m.c}"><i></i>${m.t}</div><p>${m.d}</p>`}
+  else if(m.f==='voice'){d.className='b out voice';d.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24"><path fill="#0B6E4F" d="M8 5v14l11-7z"/></svg><div class="wave">${bars()}</div><small style="font-size:.62rem;color:#667">${m.t}</small>`}
+  else{d.className='b '+m.f;const sp=document.createElement('span');sp.textContent=m.t;d.appendChild(sp);const it=document.createElement('i');it.innerHTML=(m.h||'')+(m.f==='out'?' <b class="tick">✓✓</b>':'');d.appendChild(it)}
+  box.appendChild(d);requestAnimationFrame(()=>{d.classList.add('in');box.scrollTop=box.scrollHeight});
+}
+function typing(box,right){const t=document.createElement('div');t.className='typing'+(right?' r':'');t.innerHTML='<span></span><span></span><span></span>';box.appendChild(t);box.scrollTop=box.scrollHeight;return t}
+async function play(box,msgs,tok,clear=true){
+  if(clear)box.innerHTML='';
+  for(const m of msgs){
+    if(tok.dead)return false;
+    const fromBot=(m.f==='cus'||m.f==='post');
+    if(fromBot){const ty=typing(box,false);await wait(Math.min(1700,600+((m.t||'').length+(m.d||'').length)*10));ty.remove()}else await wait(500);
+    if(tok.dead)return false;bubble(box,m);await wait(600);
+  }
+  return true;
+}
+
+/* ---------- HERO ---------- */
+const hero=$('.hero');
+function buildGrid(){
+  const d=S[cur];
+  $('#igGrid').innerHTML=d.tiles.map((t,i)=>`<div class="tile${hero.classList.contains('done')?' flip':''}"><div class="old"></div><div class="new" style="background:${COLORS[i%COLORS.length]}"><i></i>${t}</div></div>`).join('');
+  $('#igName').textContent=d.handle;$('#igAv').textContent=d.av;
+}
+let heroDone=false;
+async function runHero(){
+  if(heroDone)return;heroDone=true;
+  hero.classList.add('done');$('#heroBtn').textContent='Bir daha izleyin';
+  const tiles=$$('#igGrid .tile');
+  let n=12;
+  for(const t of tiles){t.classList.add('flip');n++;$('#igPosts').textContent=n;await wait(170)}
+  $('#igLast').textContent='Son gönderi: bugün';
+  let d=147;const iv=setInterval(()=>{d=Math.max(0,d-9);$('#days').textContent=d;if(!d)clearInterval(iv)},30);
+}
+$('#heroBtn').addEventListener('click',()=>{
+  if(heroDone){heroDone=false;hero.classList.remove('done');$('#igPosts').textContent='12';$('#days').textContent='147';$('#igLast').textContent='Son gönderi: 147 gün önce';buildGrid();setTimeout(runHero,700);return}
+  runHero();
+});
+setTimeout(()=>{if(!heroDone)runHero()},still?400:4500);
+
+/* ---------- MARQUEE ---------- */
+const MQ=['"Paylaşayım mı?" · Evet','Anneler Günü gönderisi hazır','Reklam başladı · 3 km çevre','38 kişi yazdı','"Bu fotoğrafı paylaş"','Yorumlara cevap verildi','Pazartesi karnesi geldi'];
+$('#mq').innerHTML=[...MQ,...MQ].map(t=>`<span>${t}</span>`).join('');
+
+/* ---------- SECTORS ---------- */
+$('#sectors').innerHTML=ORDER.map(k=>`<button class="sector" data-k="${k}" aria-pressed="false">${ICON[k]}<b>${S[k].label}</b><small>${S[k].hint}</small></button>`).join('');
+$('#sectors').addEventListener('click',e=>{
+  const b=e.target.closest('.sector');if(!b)return;cur=b.dataset.k;
+  $$('.sector').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#sectorNote').textContent=cur==='genel'?'Harika. Örnekler genel işletmelere göre hazırlandı ↓':`Harika. Aşağıdaki bütün örnekler artık ${S[cur].label.toLowerCase()} işine göre ↓`;
+  setLinks();buildGrid();fillJourney();resetGame();renderCmds();$('#fBiz').value=S[cur].label;formLink();
+  if(jStarted)goJ(0);
+});
+
+/* ---------- JOURNEY ---------- */
+const J=[
+ ['Çekim','Siz sadece fotoğrafı çekin.','Işık, açı, filtre dert değil. Dükkânda ne varsa, telefonla bir kare yeter.'],
+ ['WhatsApp','WhatsApp\'tan gönderin.','Tek bir not yeter: "Bunu paylaş." Uygulama yok, şifre yok.'],
+ ['Gönderi','Pazarlamacı hazırlar.','Fotoğraf düzeltilir, metin yazılır, etiketler eklenir. Sizin üslubunuzla.'],
+ ['Onay','Sizin "Evet"iniz olmadan yayın yok.','Önizleme telefonunuza gelir. Beğenirseniz tek dokunuşla paylaşılır.'],
+ ['Reklam','Mahallenizdeki doğru kişilere.','İsterseniz gönderi reklama dönüşür. Bütçeyi ve bölgeyi bir mesajla siz belirlersiniz.'],
+ ['Mesajlar','Reklam, mesaja dönüşür.','Reklamı görenler WhatsApp\'tan yazar. Dijital Sekreter karşılar, randevuyu yazar.'],
+ ['Karne','Pazartesi: paranız ne getirdi?','Beğeni sayısı değil; kaç kişinin yazdığı ve kaç randevu alındığı.']
+];
+const journey=$('#yolculuk');let jStep=0,jTok={},jAuto=true,jVis=false,jStarted=false,cntIv=null;
+$('#jchips').innerHTML=J.map((s,i)=>`<button class="jchip" data-i="${i}" aria-current="${i===0}"><b>${i+1}</b><span>${s[0]}</span></button>`).join('');
+$('#jchips').addEventListener('click',e=>{const c=e.target.closest('.jchip');if(c)goJ(+c.dataset.i)});
+$('#jNext').addEventListener('click',()=>goJ((jStep+1)%J.length));
+$('#jPause').addEventListener('click',e=>{jAuto=!jAuto;e.target.textContent=jAuto?'Durdur':'Devam et';e.target.setAttribute('aria-pressed',!jAuto);if(jAuto)goJ(jStep)});
+const DMN=['"Fiyat alabilir miyim?"','"Cumartesi müsait mi?"','"Konum atar mısınız?"','"Hâlâ geçerli mi?"','"Randevu istiyorum"','"Bilgi alabilir miyim?"'];
+function fillJourney(){
+  $$('.ph-slot').forEach(s=>{s.innerHTML=photoHTML(s.classList.contains('good')?'good':'')});
+  $('#jCap').innerHTML='<b>'+S[cur].handle+'</b> '+S[cur].cap;
+  $$('.post .handle').forEach(h=>h.textContent=S[cur].handle);
+  const pos=[[16,22],[62,18],[10,58],[66,62],[34,78],[58,40]];
+  $('#dms').innerHTML=DMN.map((t,i)=>`<span class="dm" style="left:${pos[i][0]}%;top:${pos[i][1]}%;--dx:${(50-pos[i][0])*2}px;--dy:${(50-pos[i][1])*2}px;animation-delay:${i*.65}s">${t}</span>`).join('');
+}
+async function goJ(i){
+  jTok.dead=true;const tok=jTok={};jStep=i;
+  journey.className='sec journey j'+i;
+  $$('.jchip').forEach((c,k)=>c.setAttribute('aria-current',k===i));
+  $$('.panel').forEach(p=>p.classList.toggle('on',+p.dataset.p===i));
+  const tx=$('#jText');tx.classList.add('out');await wait(250);if(tok.dead)return;
+  $('#jNum').innerHTML=String(i+1).padStart(2,'0')+'<small>/07</small>';$('#jH').textContent=J[i][1];$('#jP').textContent=J[i][2];tx.classList.remove('out');
+  clearInterval(cntIv);
+  if(i===5){let n=0;$('#jCount').textContent='0 mesaj';cntIv=setInterval(()=>{n++;$('#jCount').textContent=n+' mesaj';if(n>=38)clearInterval(cntIv)},still?1:110)}
+  const prog=$('#jProg');prog.style.transition='none';prog.style.width='0';
+  if(!jAuto)return;
+  const hold=still?7000:(i===3||i===5?5200:4200);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{prog.style.transition=`width ${hold}ms linear`;prog.style.width='100%'}));
+  await new Promise(r=>setTimeout(r,hold));
+  if(tok.dead||!jAuto)return;
+  if(!jVis){jStarted=false;return}
+  goJ((i+1)%J.length);
+}
+
+/* ---------- GAME ---------- */
+const DAYS=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],SLOTS=[0,2,4];
+$('#week').innerHTML=DAYS.map(d=>`<div>${d}<i></i></div>`).join('');
+let gIdx=0,gOk=0,gT0=0,gTok={},_busy=false;
+const G={get b(){return _busy},set b(v){_busy=v;$('#gYes').disabled=v||gOk>=3;$('#gNo').disabled=v||gOk>=3}};
+function proposal(){const p=S[cur].props[gIdx%S[cur].props.length];return {f:'post',t:p[0],d:p[1],c:COLORS[(gIdx+1)%COLORS.length]}}
+async function propose(first){
+  gTok.dead=true;const tok=gTok={};G.b=true;
+  const msgs=first?[{f:'cus',t:'Merhaba! Bu haftanın ilk gönderisi için önerim:',h:'09:00'},proposal(),{f:'cus',t:'Paylaşayım mı?',h:'09:00'}]:[proposal(),{f:'cus',t:'Bu nasıl? Paylaşayım mı?',h:'09:01'}];
+  await play($('#gMsgs'),msgs,tok,first);G.b=false;
+}
+function resetGame(){gIdx=0;gOk=0;gT0=0;$('#gStatus').textContent='0 / 3 gönderi onaylandı';$('#gDone').textContent='';$$('#week i').forEach(i=>{i.classList.remove('on');i.style.background=''});G.b=false;if(gStarted)propose(true)}
+let gStarted=false;
+$('#gYes').addEventListener('click',async()=>{
+  if(G.b||gOk>=3)return;if(!gT0)gT0=Date.now();
+  bubble($('#gMsgs'),{f:'out',t:'Evet',h:'09:02'});
+  const slot=$$('#week i')[SLOTS[gOk]];slot.style.background=COLORS[(gIdx+1)%COLORS.length];slot.classList.add('on');
+  gOk++;gIdx++;$('#gStatus').textContent=gOk+' / 3 gönderi onaylandı';
+  if(gOk<3){await wait(500);const tok=gTok={};G.b=true;await play($('#gMsgs'),[{f:'cus',t:'Harika, takvime ekledim ✓ Sıradaki önerim:',h:'09:02'},proposal(),{f:'cus',t:'Paylaşayım mı?',h:'09:02'}],tok,false);G.b=false}
+  else{
+    const sec=Math.max(1,Math.round((Date.now()-gT0)/1000));
+    const sp=$$('#week i')[6];sp.style.background=COLORS[1];sp.classList.add('on');
+    await play($('#gMsgs'),[{f:'cus',t:'Bu haftanın 3 gönderisi hazır ✓ Pazar günü için özel gün gönderisini de ben hazırladım, cumartesi size soracağım.',h:'09:03'}],{},false);
+    G.b=false;$('#gDone').innerHTML=`Haftanın gönderileri hazır. Siz toplam <span class="hotx">${sec} saniye</span> harcadınız.`;
+  }
+});
+$('#gNo').addEventListener('click',async()=>{
+  if(G.b||gOk>=3)return;if(!gT0)gT0=Date.now();
+  bubble($('#gMsgs'),{f:'out',t:'Hayır, başka öner',h:'09:01'});gIdx++;
+  await wait(400);const tok=gTok={};G.b=true;await play($('#gMsgs'),[{f:'cus',t:'Tamam, şunu deneyelim:',h:'09:01'},proposal(),{f:'cus',t:'Paylaşayım mı?',h:'09:01'}],tok,false);G.b=false;
+});
+
+/* ---------- BOSS ---------- */
+const CMDI={a:'<svg viewBox="0 0 24 24"><path d="M3 11l15-6v14L3 13z"/><path d="M7 13v5h3"/></svg>',b:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9h4.5a2 2 0 0 1 0 4H9v4M9 13h5"/></svg>',c:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',d:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
+function cmdData(){
+  return [
+   {k:'a',l:'"Cumartesi indirim var, duyur"',m:[{f:'out',t:'Cumartesi indirim var, duyur',h:'10:02'},{f:'cus',t:'Tamam! Gönderi ve hikâye hazır 👇',h:'10:03'},{f:'post',t:'Cumartesi %15',d:'Sadece bu cumartesi, randevu için mesaj atın.',c:COLORS[1]},{f:'cus',t:'Paylaşayım mı?',h:'10:03'},{f:'out',t:'Evet',h:'10:04'},{f:'cus',t:'Paylaşıldı ✓ İsterseniz 300 TL\'lik reklamla mahalleye de duyurayım mı?',h:'10:04'}]},
+   {k:'b',l:'"Bu hafta 500 lira reklam ver"',m:[{f:'out',t:'Bu hafta 500 lira reklam ver',h:'11:20'},{f:'cus',t:'Tamam. 500 TL · 7 gün · dükkânınızın 3 km çevresi. Reklamda "WhatsApp\'tan yazın" butonu olacak, gelen mesajları Sekreter karşılayacak. Başlatayım mı?',h:'11:21'},{f:'out',t:'Başlat',h:'11:22'},{f:'cus',t:'Başladı ✓ Her akşam size kısa bir özet atacağım.',h:'11:22'}]},
+   {k:'c',l:'"Geçen ayki reklam ne getirdi?"',m:[{f:'out',t:'Geçen ayki reklam ne getirdi?',h:'08:40'},{f:'cus',t:'Geçen ay reklama 2.000 TL harcandı.\n71 kişi yazdı, 19 randevu alındı.\nMesaj başına 28 TL.\nEn iyi giden: cumartesi duyurusu. Bu ay onu tekrar edelim mi?',h:'08:40'}]},
+   {k:'d',l:'Sesli mesaj bırakın',m:[{f:'voice',t:'0:06'},{f:'cus',t:'Sesli mesajınızı anladım: "Dünkü gönderiyi beğenmedim, fotoğrafı değiştir." Yeni fotoğrafla iki seçenek hazırladım:',h:'14:10'},{f:'post',t:'Seçenek 2',d:'Daha aydınlık, yakın çekim.',c:COLORS[0]},{f:'out',t:'Bu olsun',h:'14:11'},{f:'cus',t:'Güncelledim ✓',h:'14:11'}]}
+  ];
+}
+let bossTok={};
+function renderCmds(){$('#cmds').innerHTML=cmdData().map((c,i)=>`<button class="cmd" data-i="${i}" aria-pressed="false">${CMDI[c.k]}<span>${c.l}</span></button>`).join('')}
+$('#cmds').addEventListener('click',e=>{const b=e.target.closest('.cmd');if(!b)return;$$('.cmd').forEach(x=>x.setAttribute('aria-pressed',x===b));runBoss(+b.dataset.i)});
+async function runBoss(i){bossTok.dead=true;const tok=bossTok={};await play($('#bossMsgs'),cmdData()[i].m,tok)}
+renderCmds();
+
+/* ---------- FORM ---------- */
+$('#fBiz').innerHTML='<option value="">Seçin</option>'+ORDER.map(k=>`<option>${S[k].label}</option>`).join('');
+function formLink(){const n=$('#fName').value.trim(),b=$('#fBiz').value,m=$('#fMsg').value.trim();let t=BASE;if(n)t+='\nAdım: '+n;if(b)t+='\nİşim: '+b;if(m)t+='\n'+m;$('#fSend').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(t)}
+['input','change'].forEach(ev=>$('#msgform').addEventListener(ev,formLink));
+
+/* ---------- OBSERVERS ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+new IntersectionObserver(es=>es.forEach(e=>{jVis=e.isIntersecting;if(jVis&&!jStarted){jStarted=true;goJ(jStep)}}),{threshold:.3}).observe(journey);
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!gStarted){gStarted=true;propose(true)}}),{threshold:.35}).observe($('#oyun'));
+let bossStarted=false;
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!bossStarted){bossStarted=true;$$('.cmd')[0].setAttribute('aria-pressed','true');runBoss(0)}}),{threshold:.35}).observe($('#patron'));
+
+/* ---------- A11Y + INIT ---------- */
+$('#bigBtn').addEventListener('click',e=>{const on=document.documentElement.classList.toggle('big');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Aa Normal yazı':'Aa Büyük yazı'});
+$('#stillBtn').addEventListener('click',e=>{still=!still;document.documentElement.classList.toggle('still',still);e.target.setAttribute('aria-pressed',still);e.target.textContent=still?'Hareketi aç':'Hareketi durdur'});
+if(window.innerHeight>1600)$('.mbar').style.display='none';
+setLinks();buildGrid();fillJourney();formLink();
+})();
+</script>
+</body>
+</html>

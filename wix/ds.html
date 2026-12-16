@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dijital Sekreter · Ben Dijital</title>
+<meta name="description" content="Dijital Sekreter: WhatsApp'tan müşterinize saniyeler içinde cevap verir, randevu yazar, hatırlatır ve size haftalık rapor gönderir. Kurulumu biz yaparız.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F2EA; --paper2:#EFE8DB; --ink:#14183A; --ink2:#3A3F63; --violet:#5A24EE; --violet2:#7C63F0;
+  --lilac:#E7E0FA; --coral:#FF5A3C; --coral2:#FFE3DC; --green:#1FAF5A; --wa-bg:#EFE7DD; --wa-out:#D9FDD3;
+  --r:22px; --fs:19px;
+  --display:"Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;font-size:var(--fs);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.big{--fs:22px}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.55;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.disp{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.95}
+.eyebrow{font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:58px;padding:0 1.5em;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .2s, box-shadow .2s, background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--green);color:#fff;box-shadow:0 10px 0 -4px #12814A}
+.btn-wa:hover{box-shadow:0 13px 0 -4px #12814A}
+.btn-ink{background:var(--ink);color:#fff;box-shadow:0 10px 0 -4px var(--violet)}
+.btn-line{border:2px solid currentColor}
+.btn svg{width:24px;height:24px;flex:none}
+
+/* NAV */
+nav{position:relative;z-index:20;padding:22px 0}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{width:44px;height:44px;border-radius:14px;background:var(--ink);display:grid;place-items:center;color:#fff;font-family:var(--display);font-weight:800;font-size:1.1rem;position:relative}
+.logo-mark::after{content:"";position:absolute;right:-4px;top:-4px;width:14px;height:14px;border-radius:50%;background:var(--coral);border:3px solid var(--paper)}
+.logo b{font-family:var(--display);font-size:1.15rem;letter-spacing:-.02em;display:block;line-height:1}
+.logo small{font-size:.72rem;color:var(--ink2);letter-spacing:.04em}
+.navlinks{display:flex;gap:28px;align-items:center}
+.navlinks a{text-decoration:none;font-weight:700;font-size:.92rem}
+.navlinks a:not(.btn):hover{color:var(--violet)}
+.navlinks .btn{min-height:48px;font-size:.9rem;white-space:nowrap}
+
+/* HERO */
+.hero{position:relative;padding:20px 0 90px;overflow:hidden}
+.hero-bg{position:absolute;inset:auto -5% -6% auto;font-family:var(--display);font-weight:800;font-size:clamp(180px,34vw,470px);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(20,24,58,.07);pointer-events:none;user-select:none}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;grid-template-areas:'top ph' 'bot ph';column-gap:40px;align-items:center;position:relative}
+.h-top{grid-area:top;align-self:end}.h-bot{grid-area:bot;align-self:start}.phone-stage{grid-area:ph}
+.hero h1{font-size:clamp(44px,5.8vw,86px);margin:18px 0 26px}
+.hero h1 .l2{display:block;color:var(--ink2)}
+.hero h1 .l3{display:block;color:var(--violet);max-height:0;opacity:0;overflow:hidden;transition:max-height .8s, opacity .8s .2s}
+.hero.done h1 .l3{max-height:2.4em;opacity:1}
+.hero h1 .l1 em{font-style:normal;white-space:nowrap;background:linear-gradient(var(--coral),var(--coral)) no-repeat 0 78%/100% .2em;animation:mark 1s .6s both}
+@keyframes mark{from{background-size:0 .2em}}
+.lead{font-size:1.15rem;max-width:33em;color:var(--ink2)}
+.lead strong{color:var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;align-items:center}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:.88rem;font-weight:700;color:var(--ink2)}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green)}
+
+/* PHONE */
+.phone-stage{position:relative;display:grid;place-items:center;min-height:620px}
+.ripple{position:absolute;width:300px;height:300px;border-radius:50%;border:2px solid var(--coral);opacity:0;animation:rip 2.4s infinite ease-out}
+.ripple:nth-child(2){animation-delay:.8s}.ripple:nth-child(3){animation-delay:1.6s}
+.hero.done .ripple{animation:none;opacity:0}
+@keyframes rip{0%{transform:scale(.7);opacity:.7}100%{transform:scale(2);opacity:0}}
+.phone{position:relative;width:310px;height:620px;border-radius:52px;background:#0D1030;padding:12px;box-shadow:0 40px 80px -30px rgba(20,24,58,.55),inset 0 0 0 2px #2A2F5C;flex:none}
+.phone.ring{animation:shake 1.6s infinite}
+@keyframes shake{0%,60%,100%{transform:rotate(0)}5%,15%,25%{transform:rotate(-3deg)}10%,20%,30%{transform:rotate(3deg)}}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:#0D1030;z-index:5}
+.screen{position:relative;height:100%;border-radius:41px;overflow:hidden;background:var(--wa-bg);display:flex;flex-direction:column}
+.call{position:absolute;inset:0;z-index:4;background:linear-gradient(180deg,#2B2466,#14183A);color:#fff;display:flex;flex-direction:column;align-items:center;padding:90px 24px 50px;transition:opacity .6s, transform .6s}
+.call.gone{opacity:0;transform:scale(1.08);pointer-events:none}
+.call .who{width:96px;height:96px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:2rem;margin-bottom:18px}
+.call b{font-size:1.4rem;font-family:var(--display);letter-spacing:-.02em}
+.call small{opacity:.7;font-size:.85rem}
+.call .acts{margin-top:auto;display:flex;gap:60px}
+.call .acts span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center}
+.call .acts .no{background:#E5484D}.call .acts .yes{background:#30A46C}
+.call .acts svg{width:28px;height:28px;fill:#fff}
+.wa-head{background:#0B6E4F;color:#fff;padding:52px 16px 12px;display:flex;align-items:center;gap:10px;flex:none}
+.wa-head .av{width:38px;height:38px;border-radius:50%;background:#fff3;display:grid;place-items:center;font-weight:700;font-size:.8rem}
+.wa-head b{display:block;font-size:.88rem;line-height:1.2}
+.wa-head small{font-size:.7rem;opacity:.85}
+.msgs{flex:1;overflow-y:auto;padding:14px 10px 16px;display:flex;flex-direction:column;gap:7px;scroll-behavior:smooth;scrollbar-width:none;
+  background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+.msgs::-webkit-scrollbar{display:none}
+.b{max-width:84%;padding:7px 10px 5px;border-radius:12px;font-size:.78rem;line-height:1.4;box-shadow:0 1px 0 rgba(0,0,0,.08);opacity:0;transform:translateY(8px) scale(.96);transition:.35s cubic-bezier(.2,.9,.3,1.3);color:#111}
+.b.in{opacity:1;transform:none}
+.b i{display:block;text-align:right;font-style:normal;font-size:.62rem;color:#667;margin-top:2px}
+.b .tick{color:#34B7F1;font-weight:700}
+.b.cus{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.b.out{align-self:flex-end;background:var(--wa-out);border-top-right-radius:3px}
+.b.sys{align-self:center;background:var(--coral2);color:#A3291A;font-weight:700;font-size:.7rem;border-radius:8px;display:flex;gap:6px;align-items:center}
+.b.sys::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
+.b.voice{display:flex;align-items:center;gap:8px}
+.b.voice .wave{display:flex;gap:2px;align-items:center;height:18px}
+.b.voice .wave span{width:3px;background:#0B6E4F;border-radius:2px}
+.b.rep{align-self:flex-start;background:#fff;max-width:92%;padding:12px;border-top-left-radius:3px}
+.rep h5{font-family:var(--display);font-size:.9rem;letter-spacing:-.01em;margin-bottom:2px}
+.rep .tag{font-size:.6rem;font-weight:700;color:var(--violet);letter-spacing:.1em;text-transform:uppercase}
+.rep ul{list-style:none;margin-top:8px;display:grid;gap:6px}
+.rep li{display:flex;justify-content:space-between;gap:10px;font-size:.72rem;border-bottom:1px dashed #ddd;padding-bottom:5px}
+.rep li b{font-family:var(--display);font-size:.95rem;color:var(--ink)}
+.typing{align-self:flex-end;background:var(--wa-out);padding:10px 14px;border-radius:12px;display:flex;gap:4px}
+.typing.l{align-self:flex-start;background:#fff}
+.typing span{width:7px;height:7px;border-radius:50%;background:#7a8a80;animation:dot 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.wa-input{flex:none;display:flex;gap:8px;padding:8px 10px 18px;align-items:center}
+.wa-input div{flex:1;height:38px;border-radius:20px;background:#fff;font-size:.72rem;color:#999;display:flex;align-items:center;padding-left:14px}
+.wa-input span{width:38px;height:38px;border-radius:50%;background:#0B6E4F;display:grid;place-items:center}
+.wa-input svg{width:18px;fill:#fff}
+.stamp{position:absolute;z-index:6;background:var(--ink);color:#fff;font-weight:700;font-size:.82rem;padding:10px 16px;border-radius:14px;box-shadow:0 14px 30px -10px rgba(20,24,58,.5);transform:rotate(-4deg);opacity:0;transition:.5s}
+.stamp.show{opacity:1}
+.stamp.s1{left:-30px;top:120px}
+.stamp.s2{right:-24px;bottom:120px;background:var(--coral);transform:rotate(3deg)}
+.stamp b{font-family:var(--display);font-size:1.25rem;display:block;line-height:1}
+
+/* MARQUEE */
+.marquee{background:var(--ink);color:#fff;overflow:hidden;padding:22px 0;transform:rotate(-1.2deg);margin:0 -2%;position:relative;z-index:3}
+.marquee .track{display:flex;gap:40px;width:max-content;animation:mq 45s linear infinite;font-family:var(--display);font-size:1.5rem;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.marquee .track span{display:flex;align-items:center;gap:40px}
+.marquee .track span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--coral)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{position:relative}
+.sec{padding:120px 0}
+.sec-head{max-width:820px;margin-bottom:56px}
+.sec-head h2{font-size:clamp(38px,5.4vw,76px);margin-top:14px}
+.sec-head p{font-size:1.12rem;color:var(--ink2);margin-top:18px;max-width:36em}
+
+/* SECTOR */
+.sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sector{position:relative;text-align:left;background:#fff;border:2px solid transparent;border-radius:var(--r);padding:26px 24px 24px;min-height:150px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 0 rgba(20,24,58,.08);transition:.25s}
+.sector:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(20,24,58,.4)}
+.sector svg{width:46px;height:46px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sector b{font-family:var(--display);font-size:1.35rem;letter-spacing:-.02em;line-height:1.1}
+.sector small{color:var(--ink2);font-size:.85rem}
+.sector[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sector[aria-pressed="true"] svg{stroke:#fff}
+.sector[aria-pressed="true"] small{color:#C9CBE6}
+.sector[aria-pressed="true"]::after{content:"Seçildi ✓";position:absolute;right:18px;top:18px;background:var(--coral);color:#fff;font-size:.7rem;font-weight:700;padding:5px 10px;border-radius:999px}
+.sector-note{margin-top:26px;font-weight:700;color:var(--violet);min-height:1.6em}
+
+/* DAY */
+.day{transition:background 1.2s ease,color 1.2s ease;background:#FFF5E1;overflow:hidden}
+.day.s1{background:#FFEBCB}.day.s2{background:#FCD9CC}.day.s3{background:#14183A;color:#F6F2EA}.day.s4{background:#E5ECFB}
+.day.s3 .eyebrow{color:#B9A9FF}.day.s3 .sec-head p,.day.s3 .step-p{color:#C9CBE6}
+.sky{position:absolute;top:30px;right:-80px;width:620px;height:320px;pointer-events:none;opacity:.9}
+.sky .arc{fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:4 10;opacity:.35}
+.sky .sun{transition:cx 1.2s cubic-bezier(.6,0,.2,1), cy 1.2s cubic-bezier(.6,0,.2,1), fill 1.2s}
+.sky .stars{opacity:0;transition:opacity 1.2s}
+.day.s3 .sky .stars{opacity:1}
+.day .wrap{position:relative;z-index:1}
+.day .sec-head h2{font-size:clamp(32px,4.2vw,58px)}
+.day .sec-head{margin-bottom:30px}
+.day-grid{display:grid;grid-template-columns:1fr 330px;gap:60px;align-items:center}
+.day.s3 .screen,.day.s3 .msgs{background-color:#0B141A}
+.day.s3 .wa-head{background:#202C33}
+.day.s3 .b.cus{background:#202C33;color:#E9EDEF}
+.day.s3 .b.out,.day.s3 .typing{background:#005C4B;color:#E9EDEF}
+.day.s3 .b i{color:#8696A0}
+.day.s3 .wa-input div{background:#202C33}
+.clock{font-family:var(--display);font-weight:800;font-size:clamp(72px,10vw,150px);letter-spacing:-.06em;line-height:.85;font-variant-numeric:tabular-nums}
+.clock small{font-size:.32em;letter-spacing:-.02em;margin-right:.2em;vertical-align:.9em}
+.step-tag{display:inline-flex;margin:22px 0 14px;background:var(--coral);color:#fff;font-weight:700;font-size:.82rem;padding:7px 14px;border-radius:999px;letter-spacing:.03em}
+.step-h{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.6vw,50px);letter-spacing:-.03em;line-height:1.02}
+.step-p{font-size:1.12rem;color:var(--ink2);margin-top:14px;max-width:28em}
+.fade{transition:opacity .4s, transform .4s}
+.fade.out{opacity:0;transform:translateY(10px)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.chip{min-height:52px;padding:0 18px;border-radius:999px;border:2px solid currentColor;font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:8px;opacity:.55;transition:.25s}
+.chip[aria-current="true"]{opacity:1;background:currentColor}
+.chip[aria-current="true"] span{color:var(--paper)}
+.day.s3 .chip[aria-current="true"] span{color:var(--ink)}
+.chip:hover{opacity:1}
+.day-ctrl{display:flex;gap:10px;margin-top:16px}
+.day-ctrl button{min-height:48px;padding:0 16px;font-weight:700;font-size:.85rem;border-radius:12px;background:rgba(20,24,58,.08)}
+.day.s3 .day-ctrl button{background:rgba(255,255,255,.12)}
+.day .phone{width:310px;height:600px}
+.progress{height:4px;border-radius:4px;background:rgba(20,24,58,.12);margin-top:22px;overflow:hidden;max-width:360px}
+.day.s3 .progress{background:rgba(255,255,255,.18)}
+.progress i{display:block;height:100%;width:0;background:var(--coral)}
+
+/* BOSS */
+.boss{background:var(--ink);color:var(--paper);overflow:hidden}
+.boss .eyebrow{color:#B9A9FF}
+.boss .sec-head p{color:#C9CBE6}
+.boss-grid{display:grid;grid-template-columns:330px 1fr;gap:70px;align-items:center}
+.boss .wa-head{background:var(--violet)}
+.boss-big{font-family:var(--display);font-weight:800;font-size:clamp(40px,5.6vw,80px);letter-spacing:-.04em;line-height:.95}
+.boss-big s{text-decoration:none;position:relative;color:#8A8EB8;margin-right:.22em;display:inline-block}
+.boss-big s::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:.09em;background:var(--coral);transform:rotate(-4deg)}
+.cmds{display:grid;gap:12px;margin-top:36px;max-width:520px}
+.cmd{display:flex;align-items:center;gap:14px;text-align:left;min-height:62px;padding:12px 20px;border-radius:18px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);font-weight:700;font-size:1rem;transition:.2s}
+.cmd:hover,.cmd[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.cmd svg{width:26px;height:26px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.cmd-hint{margin-top:16px;color:#8A8EB8;font-size:.9rem}
+
+/* CALC */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.calc-card{background:#fff;border-radius:28px;padding:38px;box-shadow:0 2px 0 rgba(20,24,58,.08)}
+.field{margin-bottom:34px}
+.field label{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:1.05rem;margin-bottom:16px}
+.field label output{font-family:var(--display);font-size:1.6rem;color:var(--violet);white-space:nowrap}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:14px;border-radius:10px;background:var(--lilac);outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;border-radius:50%;background:var(--ink);border:6px solid var(--violet2);cursor:grab}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--ink);border:6px solid var(--violet2);cursor:grab}
+.assume{font-size:.85rem;color:var(--ink2);background:var(--paper);border-radius:14px;padding:14px 16px}
+.result{background:var(--coral);color:#fff;border-radius:28px;padding:38px;display:flex;flex-direction:column}
+.result small{font-weight:700;font-size:.95rem;opacity:.9}
+.result .money{font-family:var(--display);font-weight:800;font-size:clamp(48px,6.4vw,92px);letter-spacing:-.05em;line-height:1;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.result .sub{font-size:1.05rem}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:28px 0}
+.dots i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.25);transition:background .25s, transform .25s}
+.dots i.on{background:#fff;transform:scale(1.1)}
+.result .note{font-size:.85rem;opacity:.9;margin-top:auto}
+
+/* HOW */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+.how-path{position:absolute;left:8%;right:8%;top:56px;height:120px;pointer-events:none}
+.how-step{position:relative;background:#fff;border-radius:28px;padding:34px 30px;box-shadow:0 2px 0 rgba(20,24,58,.08)}
+.how-step .n{width:72px;height:72px;border-radius:22px;background:var(--lilac);color:var(--violet);font-family:var(--display);font-weight:800;font-size:2.2rem;display:grid;place-items:center;margin-bottom:22px;transform:rotate(-6deg)}
+.how-step:nth-child(3) .n{background:var(--coral2);color:var(--coral);transform:rotate(5deg)}
+.how-step:nth-child(4) .n{background:var(--ink);color:#fff}
+.how-step h3{font-family:var(--display);font-size:1.6rem;letter-spacing:-.02em;line-height:1.1;margin-bottom:10px}
+.how-step p{color:var(--ink2)}
+.how-step .t{display:inline-block;margin-top:16px;font-weight:700;font-size:.85rem;background:var(--paper);padding:6px 12px;border-radius:999px}
+
+/* PRICE */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.ticket{position:relative;background:#fff;border-radius:26px;padding:34px 30px 30px;display:flex;flex-direction:column;
+}
+.ticket.hot{background:var(--violet);color:#fff;transform:translateY(-14px)}
+.ticket .badge{position:absolute;top:-14px;left:30px;background:var(--coral);color:#fff;font-size:.72rem;font-weight:700;padding:6px 12px;border-radius:999px}
+.ticket h3{font-family:var(--display);font-size:1.7rem;letter-spacing:-.02em}
+.ticket .for{font-size:.9rem;opacity:.75;margin-top:4px;min-height:2.8em}
+.ticket .amt{font-family:var(--display);font-weight:800;font-size:3.2rem;letter-spacing:-.04em;line-height:1;margin-top:20px}
+.ticket .amt small{font-size:.32em;letter-spacing:0;font-weight:600}
+.ticket .setup{font-size:.9rem;margin-top:8px;opacity:.85}
+.ticket hr{border:0;border-top:2px dashed rgba(20,24,58,.2);margin:26px -30px 22px;position:relative;overflow:visible}
+.ticket.hot hr{border-top-color:rgba(255,255,255,.35)}
+.ticket hr::before,.ticket hr::after{content:"";position:absolute;top:-17px;width:32px;height:32px;border-radius:50%;background:var(--paper2)}
+.ticket hr::before{left:-16px}.ticket hr::after{right:-16px}
+.ticket ul{list-style:none;display:grid;gap:10px;font-size:.95rem;margin-bottom:26px}
+.ticket li{display:flex;gap:10px}
+.ticket li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.ticket.hot li::before{background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%235B3FD6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ticket .btn{margin-top:auto;width:100%}
+.ticket.hot .btn-ink{background:#fff;color:var(--violet);box-shadow:0 10px 0 -4px var(--ink)}
+.ticket.soon{background:transparent;border:2px dashed rgba(20,24,58,.25)}
+.ticket.soon hr::before,.ticket.soon hr::after{display:none}
+.guarantee{margin-top:46px;display:flex;gap:26px;align-items:center;background:var(--ink);color:#fff;border-radius:28px;padding:30px 36px}
+.seal{flex:none;width:118px;height:118px;animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.guarantee h3{font-family:var(--display);font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;line-height:1.1}
+.guarantee p{color:#C9CBE6;margin-top:6px}
+.founder-offer{margin-top:18px;text-align:center;font-weight:700}
+.founder-offer span{background:var(--coral2);color:#A3291A;padding:6px 14px;border-radius:999px}
+.tax{text-align:center;font-size:.85rem;color:var(--ink2);margin-top:12px}
+
+/* FOUNDER */
+.founder{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--lilac);border-radius:32px;padding:44px}
+.mono{width:150px;height:150px;border-radius:40px;background:var(--violet);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:3.4rem;letter-spacing:-.05em;transform:rotate(-5deg);position:relative}
+.mono::after{content:"";position:absolute;right:-8px;bottom:-8px;width:34px;height:34px;border-radius:50%;background:var(--coral);border:6px solid var(--lilac)}
+.founder blockquote{font-family:var(--display);font-weight:600;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em;line-height:1.25}
+.founder cite{display:block;margin-top:16px;font-style:normal;font-weight:700;color:var(--ink2)}
+
+/* FAQ */
+.faq{max-width:900px}
+details{border-bottom:2px solid rgba(20,24,58,.12)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-family:var(--display);font-weight:600;font-size:clamp(21px,2vw,27px);letter-spacing:-.02em;line-height:1.2}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:1.6rem;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg);background:var(--coral)}
+details p{padding:0 70px 28px 0;color:var(--ink2);font-size:1.05rem}
+
+/* FINAL */
+.final{background:var(--ink);color:var(--paper);text-align:center;overflow:hidden}
+.final h2{font-size:clamp(44px,7vw,110px);max-width:14ch;margin:20px auto 30px}
+.final h2 span{color:var(--coral)}
+.final p{color:#C9CBE6;font-size:1.15rem;max-width:30em;margin:0 auto 38px}
+.final .moon{position:absolute;width:160px;height:160px;border-radius:50%;box-shadow:-28px 18px 0 0 #F6F2EA;top:60px;right:10%;opacity:.9}
+.final .eyebrow{color:#B9A9FF}
+footer{background:var(--ink);color:#C9CBE6;padding:0 0 120px}
+footer .wrap{border-top:1px solid rgba(255,255,255,.12);padding-top:40px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;font-size:.95rem}
+footer b{color:#fff;font-family:var(--display);font-size:1.15rem;display:block;margin-bottom:10px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+footer .logo-mark::after{border-color:var(--ink)}
+
+/* LOGO IMG */
+.logo-img{width:46px;height:46px;border-radius:14px;display:block;box-shadow:0 6px 16px -8px rgba(90,36,238,.6)}
+/* ONLINE BADGE */
+.online{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.8rem;padding:8px 14px;border-radius:999px;background:rgba(31,175,90,.1);color:#127A40;white-space:nowrap}
+.online i{width:9px;height:9px;border-radius:50%;background:var(--green);position:relative}
+.online i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--green);animation:ping 1.8s infinite}
+@keyframes ping{to{transform:scale(2.6);opacity:0}}
+html.pv nav .online{background:rgba(31,175,90,.18);color:#7DF0A9}
+/* VIEW TOGGLE (Basement Human/Machine) */
+.viewtog{position:fixed;right:18px;bottom:18px;z-index:58;display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--ink);box-shadow:0 14px 34px -12px rgba(20,24,58,.6);border:1px solid rgba(255,255,255,.14)}
+.viewtog button{min-height:44px;padding:0 18px;border-radius:999px;color:#C9CBE6;font-weight:700;font-size:.82rem;letter-spacing:.02em;white-space:nowrap}
+.viewtog button[aria-pressed="true"]{background:var(--coral);color:#fff}
+.viewhint{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:700;font-size:.92rem;color:var(--violet);text-decoration:underline;text-underline-offset:4px}
+/* PATRON VIEW */
+html.pv body{background:var(--paper)}
+html.pv nav,html.pv .hero{background:var(--ink);color:var(--paper)}
+nav,.hero{transition:background .6s,color .6s}
+html.pv .logo small{color:#A9ACD0}
+html.pv .hero h1 .l2{color:#8A8EB8}
+html.pv .hero h1 .l3{color:var(--coral)}
+html.pv .lead{color:#C9CBE6}html.pv .lead strong{color:#fff}
+html.pv .trust{color:#C9CBE6}
+html.pv .hero-bg{-webkit-text-stroke-color:rgba(255,255,255,.06)}
+html.pv .viewhint{color:#B9A9FF}
+html.pv .hero .wa-head,html.pv .day .wa-head{background:var(--violet)}
+html.pv .btn-ink{background:var(--paper);color:var(--ink)}
+html.pv .stamp{display:none}
+/* STAGE (Basement-style statements) */
+.stage{background:#0B0D1F;color:var(--paper);padding:120px 0 100px}
+.stage-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:22px}
+.stage-top .eyebrow{color:#B9A9FF}
+.stage-top .cnt{font-family:var(--display);font-weight:800;font-size:clamp(40px,6vw,88px);letter-spacing:-.05em;line-height:.8;color:var(--coral)}
+.stage-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.stage-grid article{padding:34px 0 46px;border-bottom:1px solid rgba(255,255,255,.14)}
+.stage-grid h3{display:flex;gap:14px;align-items:baseline;font-size:.95rem;font-weight:700;color:#8A8EB8;margin-bottom:16px}
+.stage-grid h3 span{font-family:var(--display);color:var(--coral)}
+.stage-grid .big{font-family:var(--display);font-weight:600;font-size:clamp(26px,3vw,44px);letter-spacing:-.03em;line-height:1.06}
+.big .w{display:inline-block;opacity:.12;transition:opacity .5s}
+.big.vis .w{opacity:1}
+/* MOMENTS (Basement awards list) */
+.moments-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:34px}
+.moments-head h2{font-size:clamp(38px,5.4vw,76px)}
+.moments-head h2 sup{font-size:.4em;color:var(--coral);vertical-align:.9em;margin-left:.1em}
+.moments-head p{max-width:30em;color:var(--ink2)}
+.mlist{list-style:none;border-top:2px solid var(--ink)}
+.mlist li{display:grid;grid-template-columns:120px 150px 1fr 1.1fr;gap:20px;align-items:center;padding:18px 10px;border-bottom:1px solid rgba(20,24,58,.15);transition:background .25s,padding .25s}
+.mlist li:hover{background:#fff;padding-left:22px}
+.mlist time{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mlist .tag{justify-self:start;font-size:.75rem;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--lilac);color:var(--violet)}
+.mlist .what{font-weight:700}
+.mlist .res{color:var(--ink2)}
+.mlist .res::before{content:"→ ";color:var(--coral);font-weight:700}
+.mnote{margin-top:16px;font-size:.85rem;color:var(--ink2)}
+/* MESSAGE FORM */
+.msgform{max-width:720px;margin:46px auto 0;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:34px}
+.msgform h3{font-family:var(--display);font-size:clamp(26px,3vw,38px);letter-spacing:-.02em;line-height:1.05;margin-bottom:6px;color:#fff}
+.msgform>p{color:#C9CBE6;margin-bottom:22px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.msgform label{display:block;font-weight:700;font-size:.9rem;color:#fff;margin-bottom:14px}
+.msgform input,.msgform select,.msgform textarea{display:block;width:100%;margin-top:8px;font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:2px solid transparent;border-radius:14px;padding:14px 16px;min-height:56px}
+.msgform textarea{min-height:120px;resize:vertical}
+.msgform input:focus,.msgform select:focus,.msgform textarea:focus{outline:none;border-color:var(--coral)}
+.msgform .btn{width:100%;margin-top:6px}
+.msgform .small{font-size:.82rem;color:#A9ACD0;margin-top:12px;text-align:center}
+.founder .ph{width:170px;height:170px;border-radius:40px;object-fit:cover;transform:rotate(-4deg);box-shadow:0 18px 40px -18px rgba(20,24,58,.6);border:6px solid #fff}
+/* A11Y BAR */
+.a11y{background:var(--ink);color:#fff}
+.a11y .wrap{display:flex;justify-content:flex-end;align-items:center;gap:8px;min-height:44px;font-size:.78rem}
+.a11y .wrap>span{margin-right:auto;opacity:.75}
+.a11y button{min-height:36px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:.78rem}
+.a11y button[aria-pressed="true"]{background:var(--coral);color:#fff}
+.mbar{display:none}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s, transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.vis{opacity:1;transform:none}
+html.still *,html.still *::before,html.still *::after{animation:none!important;transition-duration:.01ms!important}
+html.still .rv{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media (max-width:980px){
+  .hero .wrap,.day-grid,.boss-grid,.calc{grid-template-columns:1fr}
+  .hero .wrap{grid-template-areas:'top' 'ph' 'bot'}
+  .day-grid .phone-col{order:-1}
+  .phone-stage{min-height:600px}
+  .sectors{grid-template-columns:repeat(2,1fr)}
+  .how,.prices{grid-template-columns:1fr}
+  .stage-grid{column-gap:28px}
+  .mlist li{grid-template-columns:100px 130px 1fr}
+  .mlist .res{grid-column:3}
+  .how-path{display:none}
+  .ticket.hot{transform:none}
+  .boss-grid .phone-col{order:2}
+  .day .phone-col{justify-self:center}
+  .boss .phone-col{justify-self:center}
+  footer .wrap{grid-template-columns:1fr}
+  .sky{width:440px;right:-140px;opacity:.6}
+}
+@media (max-width:640px){
+  :root{--r:18px}
+  .wrap{width:calc(100% - 32px)}
+  .navlinks a:not(.btn){display:none}
+  .navlinks .btn{min-height:46px;padding:0 1.1em;font-size:.85rem}
+  .logo b{font-size:1rem}
+  .logo small{display:none}
+  .hero{padding-bottom:60px}
+  .hero h1{font-size:clamp(42px,12.5vw,64px)}
+  .lead{font-size:1.02rem}
+  .cta-row .btn{width:100%}
+  .phone-stage{min-height:580px;margin:6px 0 24px}
+  .sky{display:none}
+  .chips{margin-bottom:24px;gap:8px}
+  .phone,.day .phone{width:280px;height:560px}
+  .stamp.s1{left:-6px}.stamp.s2{right:-6px}
+  .sec{padding:84px 0}
+  .sectors{grid-template-columns:1fr 1fr;gap:10px}
+  .sector{padding:18px 16px;min-height:130px}
+  .sector b{font-size:1.1rem}
+  .sector small{display:none}
+  .sector[aria-pressed="true"]::after{content:"✓";right:12px;top:12px}
+  .calc-card,.result{padding:26px}
+  .founder{grid-template-columns:1fr;padding:30px;text-align:left}
+  .mono{width:110px;height:110px;font-size:2.6rem}
+  .guarantee{flex-direction:column;text-align:center;padding:28px 22px}
+  details p{padding-right:0}
+  .chip{min-height:48px;padding:0 14px;font-size:.82rem}
+  .a11y .wrap>span{display:none}
+  .a11y .wrap{justify-content:center}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(246,242,234,.94);backdrop-filter:blur(8px);border-top:1px solid rgba(20,24,58,.1)}
+  .mbar .btn{width:100%}
+  .viewtog{display:none}
+  .online span{display:none}
+  .stage{padding:84px 0 70px}
+  .stage-grid{grid-template-columns:1fr}
+  .mlist li{grid-template-columns:auto 1fr;gap:6px 14px;padding:16px 4px}
+  .mlist .what,.mlist .res{grid-column:1/-1}
+  .frow{grid-template-columns:1fr}
+  .msgform{padding:24px 20px}
+  .founder .ph{width:130px;height:130px}
+  .marquee .track{font-size:1.15rem}
+}
+
+/* SITEBAR: Ben Dijital site menüsü (tüm alt sayfalarda aynı) */
+.sitebar{background:var(--ink);color:#fff;position:relative;z-index:30;font-family:var(--body)}
+.sitebar .wrap{display:flex;align-items:center;gap:6px;min-height:44px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.sitebar .wrap::-webkit-scrollbar{display:none}
+.sitebar a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:999px;color:#C9CBE6;text-decoration:none;font-weight:700;font-size:.78rem;letter-spacing:.01em;transition:background .2s,color .2s}
+.sitebar a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.sitebar a.home{color:#fff;background:#2A2E55;margin-right:auto;position:sticky;left:0;z-index:1;box-shadow:10px 0 10px -4px var(--ink)}
+.sitebar a.home::before{content:"←";font-weight:700}
+.sitebar a[aria-current="page"]{background:var(--violet);color:#fff}
+.sitebar .lbl{flex:none;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#8A8EB8;font-weight:700;margin-right:4px}
+@media (max-width:640px){.sitebar .lbl,.sitebar .hl{display:none}.sitebar .wrap{gap:4px}.sitebar a{padding:0 11px;font-size:.76rem}}
+</style>
+<style>.a11y{display:none!important}</style></head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></symbol>
+  </defs>
+</svg>
+
+<div class="sitebar"><div class="wrap" role="navigation" aria-label="Ben Dijital site menüsü"><a class="home" href="https://www.bendijital.com" target="_top">Ana sayfa</a><span class="lbl">Ekip:</span><a href="https://www.bendijital.com/dijital-sekreter" target="_top" aria-current="page">Dijital Sekreter</a><a href="https://www.bendijital.com/dijital-pazarlamaci" target="_top">Dijital Pazarlamacı</a><a href="https://velitakip.bendijital.com" target="_top">Veli Takip</a></div></div>
+<div class="a11y"><div class="wrap"><span>Okumayı kolaylaştırın:</span><button id="bigBtn" aria-pressed="false">Aa Büyük yazı</button><button id="stillBtn" aria-pressed="false">Hareketi durdur</button></div></div>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="https://www.bendijital.com" target="_top" aria-label="Ben Dijital ana sayfa">
+      <img class="logo-img" src="data:image/webp;base64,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" alt="Ben Dijital logosu">
+      <span><b>Dijital Sekreter</b><small>Ben Dijital'den</small></span>
+    </a>
+    <div class="navlinks">
+      <span class="online" title="Dijital Sekreter 7/24 çalışır"><i></i><span>Sekreter çevrimiçi · 7/24</span></span>
+      <a href="#gun">Nasıl çalışır?</a>
+      <a href="#fiyat">Fiyatlar</a>
+      <a href="#sorular">Sorular</a>
+      <a class="btn btn-ink wa-link" href="#" target="_blank" rel="noopener">Hemen deneyin</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="ust">
+  <div class="hero-bg" aria-hidden="true">09:12</div>
+  <div class="wrap">
+    <div class="h-top">
+      <span class="eyebrow">Dijital Sekreter · Kurulumu bizden</span>
+      <h1 class="disp" id="heroH1">
+        <span class="l1">Telefonunuz <em>çalıyor.</em></span>
+        <span class="l2">Siz müsait değilsiniz.</span>
+        <span class="l3">Sorun değil.</span>
+      </h1>
+    </div>
+    <div class="h-bot">
+      <p class="lead" id="heroLead"><strong>Dijital Sekreter</strong> siz işinizin başındayken müşterinize WhatsApp'tan saniyeler içinde cevap verir, randevuyu yazar, bir gün önce hatırlatır, pazartesi sabahı da size haftanın özetini gönderir. <strong>Maaşı yok, hiç uyumaz.</strong></p>
+      <div class="cta-row">
+        <button class="btn btn-ink" id="heroBtn">Telefonu sekretere bırakın</button>
+        <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp'ta deneyin</a>
+      </div>
+      <div class="trust"><span>Uygulama indirmek yok</span><span>Şifre, panel yok</span><span>Kurulumu biz yaparız</span></div>
+      <button class="viewhint" id="viewHint">Aynı sayfayı patron gözüyle görün →</button>
+    </div>
+    <div class="phone-stage" aria-label="Örnek WhatsApp ekranı">
+      <div class="ripple"></div><div class="ripple"></div><div class="ripple"></div>
+      <div class="phone ring" id="heroPhone">
+        <div class="screen">
+          <div class="call" id="heroCall">
+            <div class="who">AY</div>
+            <b>Ayşe Yılmaz</b><small>arıyor…</small>
+            <div class="acts">
+              <span class="no"><svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.1.3-4.6.8v3.1c0 .4-.2.7-.6.9-1 .5-1.9 1.1-2.7 1.8a1 1 0 0 1-1.4 0L.3 13.2a1 1 0 0 1 0-1.4A16.6 16.6 0 0 1 12 7c4.5 0 8.6 1.8 11.7 4.8.4.4.4 1 0 1.4l-2.4 2.4a1 1 0 0 1-1.4 0c-.8-.7-1.7-1.3-2.7-1.8a1 1 0 0 1-.6-.9V9.8C15.1 9.3 13.6 9 12 9Z"/></svg></span>
+              <span class="yes"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg></span>
+            </div>
+          </div>
+          <div class="wa-head"><div class="av" id="heroAv">AY</div><div><b id="heroName">Ayşe Yılmaz</b><small id="heroSub">çevrimiçi</small></div></div>
+          <div class="msgs" id="heroMsgs"></div>
+          <div class="wa-input"><div>Mesaj</div><span><svg viewBox="0 0 24 24"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></span></div>
+        </div>
+      </div>
+      <div class="stamp s1" id="st1"><b>4 sn</b>içinde cevap verdi</div>
+      <div class="stamp s2" id="st2"><b>Müşteri</b>kaçmadı</div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<!-- STAGE -->
+<section class="stage" id="ne-yapar">
+  <div class="wrap">
+    <div class="stage-top rv"><span class="eyebrow">Dijital Sekreter ne yapar?</span><span class="cnt">04</span></div>
+    <div class="stage-grid">
+      <article><h3><span>01</span>Cevap</h3><p class="big">Kuaförden emlakçıya, kreşten kombi servisine: telefona bakamadığınız her an, biri sizin yerinize cevap veriyor.</p></article>
+      <article><h3><span>02</span>Randevu</h3><p class="big">Boş saatlerinizi bilir. Müşteriyle konuşur, randevuyu kendisi yazar. Siz sadece takvime bakarsınız.</p></article>
+      <article><h3><span>03</span>Hatırlatma</h3><p class="big">Bir gün önce nazikçe hatırlatır. Gelemeyecek olan haber verir, boşalan saat dolar.</p></article>
+      <article><h3><span>04</span>Rapor</h3><p class="big">Pazartesi sabahı tek mesaj: kim yazdı, kim geldi, kim hâlâ dönüş bekliyor.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- SECTOR -->
+<section class="sec" id="is">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Önce sizi tanıyalım</span>
+      <h2 class="disp">Siz ne iş yapıyorsunuz?</h2>
+      <p>Birini seçin. Aşağıdaki bütün örnekler sizin işinize göre yeniden yazılsın.</p>
+    </div>
+    <div class="sectors rv" id="sectors" role="group" aria-label="Sektör seçimi"></div>
+    <p class="sector-note" id="sectorNote" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- DAY -->
+<section class="sec day" id="gun">
+  <svg class="sky" viewBox="0 0 620 320" aria-hidden="true">
+    <g class="stars" fill="#F6F2EA"><circle cx="80" cy="60" r="2"/><circle cx="160" cy="30" r="1.5"/><circle cx="300" cy="50" r="2.2"/><circle cx="420" cy="24" r="1.5"/><circle cx="520" cy="80" r="2"/><circle cx="250" cy="110" r="1.4"/><circle cx="470" cy="150" r="1.6"/></g>
+    <path class="arc" id="arc" d="M30 300 Q310 -120 590 300"/>
+    <circle class="sun" id="sun" r="34" cx="80" cy="220" fill="#FFB547"/>
+  </svg>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Bir gününüz</span>
+      <h2 class="disp">Sabah dokuzdan gece yarısına, sekreteriniz iş başında.</h2>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Günün saatleri"></div>
+    <div class="day-grid">
+      <div>
+        <div class="fade" id="stepText">
+          <div class="clock" id="clock">09:12</div>
+          <span class="step-tag" id="stepTag">Cevapsız arama</span>
+          <h3 class="step-h" id="stepH"></h3>
+          <p class="step-p" id="stepP"></p>
+        </div>
+        <div class="progress"><i id="prog"></i></div>
+        <div class="day-ctrl"><button id="dayPause" aria-pressed="false">Durdur</button><button id="dayNext">Sonraki saat →</button></div>
+      </div>
+      <div class="phone-col">
+        <div class="phone">
+          <div class="screen">
+            <div class="wa-head"><div class="av" id="dayAv">ZY</div><div><b id="dayName">Müşteri</b><small id="daySub">çevrimiçi</small></div></div>
+            <div class="msgs" id="dayMsgs" aria-live="polite"></div>
+            <div class="wa-input"><div>Mesaj</div><span><svg viewBox="0 0 24 24"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOSS -->
+<section class="sec boss" id="patron">
+  <div class="wrap boss-grid">
+    <div class="phone-col">
+      <div class="phone">
+        <div class="screen">
+          <div class="wa-head"><div class="av">DS</div><div><b>Dijital Sekreterim</b><small>her zaman çevrimiçi</small></div></div>
+          <div class="msgs" id="bossMsgs" aria-live="polite"></div>
+          <div class="wa-input"><div>Talimat yazın…</div><span><svg viewBox="0 0 24 24"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow rv">Patron hattı</span>
+      <p class="boss-big rv" style="margin-top:14px"><s>Uygulama.</s><s>Panel.</s><s>Şifre.</s><br>Sadece mesaj atın.</p>
+      <p class="rv" style="margin-top:22px;font-size:1.12rem;color:#C9CBE6;max-width:30em">Sekreterinizi, torununuza mesaj atar gibi yönetirsiniz. Yazın ya da sesli mesaj bırakın, gerisini o halletsin.</p>
+      <div class="cmds rv" id="cmds"></div>
+      <p class="cmd-hint">↑ Birine dokunun, sekreterin nasıl cevap verdiğini görün.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MOMENTS -->
+<section class="sec" id="anlar" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="moments-head rv">
+      <div><span class="eyebrow">Ödül listesi yerine</span><h2 class="disp" style="margin-top:14px">Kaçırılmayan anlar<sup>×12</sup></h2></div>
+      <p>Bir haftada sekreterin yakalayabileceği anlar. <strong>Bunlar örnek kayıtlardır.</strong> İlk müşterilerimizin gerçek kayıtları, izinleriyle burada yayınlanacak.</p>
+    </div>
+    <ol class="mlist rv" id="mlist"></ol>
+  </div>
+</section>
+
+<!-- CALC -->
+<section class="sec" id="hesap">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Hesabını kendiniz yapın</span>
+      <h2 class="disp">Geç dönülen her mesaj, masada kalan para.</h2>
+      <p>İki çubuğu kendi işinize göre ayarlayın. Rakamı biz değil, siz belirleyin.</p>
+    </div>
+    <div class="calc rv">
+      <div class="calc-card">
+        <div class="field">
+          <label for="r1"><span>Günde kaç arama ya da mesaja geç dönüyorsunuz?</span><output id="o1">3</output></label>
+          <input type="range" id="r1" min="1" max="20" value="3">
+        </div>
+        <div class="field">
+          <label for="r2"><span id="valLabel">Bir müşteri size ortalama ne kazandırır?</span><output id="o2">2.000 ₺</output></label>
+          <input type="range" id="r2" min="250" max="50000" step="250" value="2000">
+        </div>
+        <p class="assume"><strong>Hesap nasıl yapılıyor?</strong> Ayda 26 iş günü sayıyoruz ve geç cevap verilen her 10 kişiden 2'sinin başka yere gittiğini varsayıyoruz. Bu bir örnek hesaptır, gerçek rakam işinize göre değişir.</p>
+      </div>
+      <div class="result" aria-live="polite">
+        <small>Her ay yaklaşık</small>
+        <div class="money" id="money">0 ₺</div>
+        <div class="sub" id="lostTxt">kaçan müşteri</div>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+        <p class="note">Her nokta, bir ayda kaçırdığınız bir müşteri. Dijital Sekreter'in aylık ücreti bunların bir ya da ikisini geri kazandığında kendini çıkarır.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="sec" id="kurulum" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Kurulum</span>
+      <h2 class="disp">Siz sadece 30 dakika verin.</h2>
+      <p>Teknik hiçbir şeyle uğraşmazsınız. Numaranız da, telefonunuz da aynı kalır.</p>
+    </div>
+    <div class="how rv">
+      <div class="how-step"><div class="n">1</div><h3>Bir kahve içelim</h3><p>Yüz yüze ya da telefonda işinizi dinleriz: çalışma saatleriniz, fiyatlarınız, sık gelen sorular.</p><span class="t">30 dakika</span></div>
+      <div class="how-step"><div class="n">2</div><h3>Biz kuralım</h3><p>Sekreterinizi sizin dilinizle konuşacak şekilde hazırlar, takviminize bağlar, birlikte deneriz.</p><span class="t">3-5 iş günü</span></div>
+      <div class="how-step"><div class="n">3</div><h3>Siz mesaj atın</h3><p>Artık sekreteriniz çalışıyor. Bir şey değiştirmek isterseniz ona yazmanız yeterli. Takıldığınızda bize de yazabilirsiniz.</p><span class="t">Her gün, 7/24</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="sec" id="fiyat" style="background:var(--paper2)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Fiyatlar</span>
+      <h2 class="disp">Bir sekreter maaşının küçük bir kısmı.</h2>
+      <p>Sürpriz ücret yok. Kurulum bir kere ödenir, sonra her ay sabit ücret.</p>
+    </div>
+    <div class="prices rv">
+      <div class="ticket">
+        <h3>Başlangıç</h3><p class="for">Mesajlara ve aramalara yetişemeyen işletmeler için</p>
+        <div class="amt">1.990 ₺<small> /ay</small></div><p class="setup">Kurulum: 4.900 ₺ (bir kere)</p>
+        <hr>
+        <ul><li>WhatsApp'a 7/24 otomatik cevap</li><li>Cevapsız aramaya anında mesaj</li><li>Randevu oluşturma ve hatırlatma</li><li>Pazartesi sabahı haftalık rapor</li></ul>
+        <a class="btn btn-ink wa-link" data-msg="Başlangıç paketi hakkında bilgi almak istiyorum." href="#" target="_blank" rel="noopener">Bu paketi konuşalım</a>
+      </div>
+      <div class="ticket hot">
+        <span class="badge">En çok tercih edilen</span>
+        <h3>Profesyonel</h3><p class="for">Büyümek, müşterisini hiç kaybetmemek isteyenler için</p>
+        <div class="amt">3.490 ₺<small> /ay</small></div><p class="setup">Kurulum: 7.900 ₺ (bir kere)</p>
+        <hr>
+        <ul><li>Başlangıç paketindeki her şey</li><li>Patron hattı: mesajla ya da sesle yönetin</li><li>Fiyat sorup kaybolana nazik takip</li><li>Memnun müşteriden Google yorumu isteme</li><li>İşinize özel konuşma şablonu</li></ul>
+        <a class="btn btn-ink wa-link" data-msg="Profesyonel paket hakkında bilgi almak istiyorum." href="#" target="_blank" rel="noopener">Bu paketi konuşalım</a>
+      </div>
+      <div class="ticket soon">
+        <span class="badge" style="background:var(--ink)">Yakında</span>
+        <h3>Premium</h3><p class="for">Telefonu da sekretere bırakmak isteyenler için</p>
+        <div class="amt" style="font-size:2.3rem">Görüşelim</div><p class="setup">Ön kayıt açık</p>
+        <hr>
+        <ul><li>Profesyonel paketteki her şey</li><li>Telefonu açan sesli sekreter</li><li>Ekibinize görev dağıtımı</li><li>Birden fazla şube ve numara</li></ul>
+        <a class="btn btn-line wa-link" data-msg="Premium paket için ön kayıt olmak istiyorum." href="#" target="_blank" rel="noopener">Ön kayıt olun</a>
+      </div>
+    </div>
+    <p class="tax">Fiyatlara KDV dahil değildir. WhatsApp ve yapay zekâ kullanım ücretleri aylık ücrete dahildir.</p>
+    <div class="guarantee rv">
+      <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="circ" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+        <circle cx="60" cy="60" r="58" fill="#FF5A3C"/>
+        <text font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="11.5" fill="#fff" letter-spacing="2.2"><textPath href="#circ">MEMNUNİYET GARANTİSİ • İLK AY • </textPath></text>
+        <text x="60" y="70" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="30" fill="#fff">%100</text>
+      </svg>
+      <div>
+        <h3>İlk ay memnun kalmazsanız, aylık ücretinizi iade ediyoruz.</h3>
+        <p>Soru sormadan, uzun açıklama istemeden. Paranızın boşa gitmesinden korkmanıza gerek yok.</p>
+      </div>
+    </div>
+    <p class="founder-offer"><span>Kurucu müşteri fırsatı: İlk 10 işletmeye kurulum ücretsiz.</span></p>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="sec" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="founder rv">
+      <img class="ph" src="data:image/webp;base64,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" alt="Kübra Kolaç">
+      <div>
+        <blockquote>“Beş yıl Decathlon'da yönetici olarak ekip kurdum. Şimdi işletmelere maaşı olmayan, hiç uyumayan bir ekip arkadaşı kuruyorum. Sistemi sizin için ben kurarım; takıldığınızda beni WhatsApp'tan bulursunuz.”</blockquote>
+        <cite>Kübra Kolaç · Ben Dijital kurucusu, Serdivan / Sakarya</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="sorular">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Akla takılanlar</span>
+      <h2 class="disp">Sormaya çekindiğiniz her şey.</h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>Ben teknolojiden hiç anlamam. Kullanabilir miyim?</summary><p>Evet. WhatsApp'tan mesaj atabiliyorsanız Dijital Sekreter'i kullanabilirsiniz. İndireceğiniz bir uygulama, hatırlamanız gereken bir şifre yok. Kurulumu da biz yapıyoruz.</p></details>
+      <details><summary>Numaram ya da telefonum değişecek mi?</summary><p>Hayır. Müşterileriniz size hep aynı numaradan ulaşır. Kurulum sırasında hangi numaranın kullanılacağını birlikte belirleriz ve her adımı size anlatırız.</p></details>
+      <details><summary>Sekreter yanlış bir şey söylerse ne olur?</summary><p>Sekreter sadece bizim birlikte ona öğrettiğimiz bilgilerle cevap verir. Emin olmadığı bir soru gelirse uydurmaz; konuşmayı size aktarır ve "Yetkilimiz size dönecek" der.</p></details>
+      <details><summary>Müşterim bir robotla konuştuğunu anlar mı?</summary><p>Sekreter kibar, kısa ve sizin üslubunuzla yazar. Biz yine de dürüst olmayı öneriyoruz: Gerekirse kendini "dijital asistan" olarak tanıtır. Müşteriler hızlı cevap aldıklarında bundan memnun kalıyor.</p></details>
+      <details><summary>Bozulursa ya da bir şey değiştirmek istersem?</summary><p>Bize WhatsApp'tan yazmanız yeterli. Çalışma saati, fiyat, kampanya gibi değişiklikleri siz de sekreterinize mesajla söyleyebilirsiniz.</p></details>
+      <details><summary>Bilgilerim ve müşterilerimin bilgileri güvende mi?</summary><p>Bilgiler sadece sizin işiniz için kullanılır, kimseyle paylaşılmaz. KVKK'ya uygun çalışırız. Kampanya mesajları yalnızca izin veren müşterilere gönderilir.</p></details>
+      <details><summary>Sözleşme var mı? İstediğim zaman bırakabilir miyim?</summary><p>Aylık çalışırız. İstediğiniz ay bırakabilirsiniz. İlk ay memnun kalmazsanız aylık ücretinizi iade ederiz.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="sec final">
+  <div class="moon" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow">Son bir şey</span>
+    <h2 class="disp">Yarın sabah telefonunuz çaldığında, <span>cevap hazır olsun.</span></h2>
+    <p>Aşağıdaki butona basın. WhatsApp açılacak ve Dijital Sekreter'i bir müşteri gibi kendiniz deneyeceksiniz. Bir dakika sürer.</p>
+    <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener" style="min-height:68px;font-size:1.15rem;padding:0 2em"><svg><use href="#i-wa"/></svg>WhatsApp'ta hemen deneyin</a>
+    <form class="msgform" id="msgform" onsubmit="return false">
+      <h3>Ya da bize yazın, size dönelim.</h3>
+      <p>Üç kutuyu doldurun. Gönder'e bastığınızda WhatsApp açılır, mesajınız hazır yazılmış olur.</p>
+      <div class="frow">
+        <label>Adınız<input id="fName" type="text" placeholder="Örn: Mehmet Yılmaz" autocomplete="name"></label>
+        <label>İşiniz<select id="fBiz"></select></label>
+      </div>
+      <label>Mesajınız<textarea id="fMsg" placeholder="Örn: Günde 20 mesaj geliyor, akşamları yetişemiyorum."></textarea></label>
+      <a class="btn btn-wa" id="fSend" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Mesajı WhatsApp'tan gönderin</a>
+      <p class="small">Genelde aynı gün içinde dönüş yapıyoruz.</p>
+    </form>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="https://www.bendijital.com" target="_top" aria-label="Ben Dijital ana sayfa"><img class="logo-img" src="data:image/webp;base64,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" alt="Ben Dijital logosu"><span><b style="margin:0">Ben Dijital</b><small style="color:#C9CBE6">Dijital Sekreter</small></span></a>
+      <p style="margin-top:16px;max-width:24em">İşletmelere maaşı olmayan, hiç uyumayan bir ekip arkadaşı kuruyoruz.</p>
+    </div>
+    <div><b>İletişim</b><a class="wa-link" href="#" target="_blank" rel="noopener">0541 146 65 21 (WhatsApp)</a><br><a href="mailto:fatmakubrakolac@gmail.com">fatmakubrakolac@gmail.com</a><br>Serdivan / Sakarya</div>
+    <div><b>Ekip</b><a href="https://www.bendijital.com" target="_top">Ana sayfa</a><br><a href="https://www.bendijital.com/dijital-sekreter" target="_top">Dijital Sekreter</a><br><a href="https://www.bendijital.com/dijital-pazarlamaci" target="_top">Dijital Pazarlamacı</a><br><a href="https://velitakip.bendijital.com" target="_top">Veli Takip</a><br><br><b>Takip edin</b><a href="https://www.instagram.com/bendijitalcom" target="_blank" rel="noopener">Instagram · @bendijitalcom</a><br><a href="https://www.bendijital.com" target="_top">bendijital.com</a></div>
+  </div>
+</footer>
+
+<div class="viewtog" role="group" aria-label="Görünüm"><button data-v="cus" aria-pressed="true">Müşteri gözüyle</button><button data-v="boss" aria-pressed="false">Patron gözüyle</button></div>
+<div class="mbar"><a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp'ta hemen deneyin</a></div>
+
+<script>
+(function(){
+const PHONE='905411466521';
+const BASEMSG='Merhaba, Dijital Sekreter\'i denemek istiyorum.';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still){document.documentElement.classList.add('still');$('#stillBtn').setAttribute('aria-pressed','true');$('#stillBtn').textContent='Hareketi aç'}
+const wait=ms=>new Promise(r=>setTimeout(r,still?Math.min(ms,120):ms));
+
+/* ---------- DATA ---------- */
+const ICON={
+ emlak:'<svg viewBox="0 0 48 48"><path d="M6 22 24 7l18 15"/><path d="M11 18v23h26V18"/><circle cx="24" cy="27" r="4"/><path d="M24 31v6m0-3h3"/></svg>',
+ guzellik:'<svg viewBox="0 0 48 48"><circle cx="13" cy="35" r="6"/><circle cx="35" cy="35" r="6"/><path d="M17 31 38 6M31 31 10 6"/></svg>',
+ klinik:'<svg viewBox="0 0 48 48"><path d="M24 11c-3-3-11-4-13 3-2 6 1 11 2 16 1 6 2 12 5 12 3 0 3-9 6-9s3 9 6 9 4-6 5-12c1-5 4-10 2-16-2-7-10-6-13-3Z"/></svg>',
+ okul:'<svg viewBox="0 0 48 48"><path d="M6 20 24 10l18 10-18 10Z"/><path d="M13 24v10c6 5 16 5 22 0V24"/><path d="M42 20v12"/></svg>',
+ usta:'<svg viewBox="0 0 48 48"><path d="M29 8a9 9 0 0 0-8 12L8 33a4 4 0 0 0 6 6l13-13a9 9 0 0 0 12-8l-6 2-4-4 2-6a9 9 0 0 0-2-2Z"/></svg>',
+ genel:'<svg viewBox="0 0 48 48"><path d="M7 19 10 8h28l3 11"/><path d="M7 19c0 4 7 4 8 0 1 4 8 4 9 0 1 4 8 4 9 0 1 4 8 4 8 0"/><path d="M10 23v18h28V23"/><path d="M20 41V31h8v10"/></svg>'
+};
+const FIRST={f:'out',t:'Merhaba, az önce aradınız ama telefona yetişemedik. Size buradan hemen yardımcı olayım. Ne için aramıştınız?',h:'09:12'};
+const S={
+ genel:{label:'Diğer işler',hint:'Her türlü randevulu iş',biz:'İşletmeniz',val:2000,valLabel:'Bir müşteri size ortalama ne kazandırır?',
+  cus:['Ayşe Hanım','AH'],
+  c:[[{f:'cus',t:'Bu hafta randevu alabilir miyim?',h:'09:13'},{f:'out',t:'Tabii. Çarşamba 11:00 ve Perşembe 16:00 boş. Hangisi size uyar?',h:'09:13'}],
+     [{f:'cus',t:'Cuma öğleden sonra olur mu?',h:'13:40'},{f:'out',t:'Cuma 14:30 boş. Ayırayım mı?',h:'13:40'},{f:'cus',t:'Tamam, ayırın',h:'13:41'},{f:'out',t:'Cuma 14:30 randevunuz oluşturuldu ✓ Görüşmek üzere!',h:'13:41'}],
+     [{f:'out',t:'Merhaba Ayşe Hanım, yarın 14:30\'da randevunuz var. Gelemeyecekseniz sadece "iptal" yazmanız yeterli.',h:'18:05'},{f:'cus',t:'Geleceğim, teşekkürler',h:'18:22'}],
+     [{f:'cus',t:'Kaça kadar açıksınız?',h:'23:47'},{f:'out',t:'Hafta içi 09:00-19:00, cumartesi 10:00-16:00 açığız. Yarın için size bir saat ayırayım mı?',h:'23:47'},{f:'cus',t:'Sabah olsun',h:'23:48'},{f:'out',t:'Yarın 10:00\'u not aldım ✓ İyi geceler.',h:'23:48'}]],
+  rep:[['Cevaplanan mesaj','44'],['Alınan randevu','14'],['Geri kazanılan cevapsız arama','5'],['Dönüş bekleyen','2 kişi']]},
+ emlak:{label:'Emlak',hint:'Danışman ve emlak ofisleri',biz:'Emlak ofisiniz',val:15000,valLabel:'Bir satış ya da kiralama size ortalama ne kazandırır?',
+  cus:['Zeynep Hanım','ZH'],
+  c:[[{f:'cus',t:'Merkezdeki 3+1 satılık daire için aramıştım',h:'09:14'},{f:'out',t:'3+1, 135 m², 2. kat, otoparklı ve asansörlü. Görmek isterseniz yarın 11:00 ya da 15:30 uygun.',h:'09:14'}],
+     [{f:'cus',t:'Cumartesi daireyi görebilir miyiz? Eşim de gelecek',h:'13:40'},{f:'out',t:'Elbette. Cumartesi 11:00 ve 14:00 boş. Hangisi size uyar?',h:'13:40'},{f:'cus',t:'14:00 olsun',h:'13:41'},{f:'out',t:'Cumartesi 14:00 ev gösteriminiz oluşturuldu ✓ Danışmanımız sizi kapıda karşılayacak. Konumu gönderiyorum.',h:'13:41'}],
+     [{f:'out',t:'Merhaba Zeynep Hanım, yarın 14:00\'te daire gösteriminiz var. Gelemeyecekseniz sadece "iptal" yazmanız yeterli.',h:'18:05'},{f:'cus',t:'Teşekkürler, geliyoruz 👍',h:'18:20'}],
+     [{f:'cus',t:'Geç saatte yazıyorum kusura bakmayın, bu daire krediye uygun mu?',h:'23:47'},{f:'out',t:'Hiç sorun değil. Evet, daire krediye uygun. Danışmanımız yarın sabah sizi arayıp detayları anlatsın mı?',h:'23:47'},{f:'cus',t:'Evet lütfen, 10\'dan sonra',h:'23:48'},{f:'out',t:'Not aldım: yarın 10:00\'dan sonra aranacaksınız ✓ İyi geceler.',h:'23:48'}]],
+  rep:[['Cevaplanan mesaj','41'],['Ayarlanan ev gösterimi','9'],['Geri kazanılan cevapsız arama','6'],['Teklif bekleyen','3 kişi']]},
+ guzellik:{label:'Kuaför ve Güzellik',hint:'Salon, berber, güzellik merkezi',biz:'Salonunuz',val:1500,valLabel:'Bir müşteri bir ziyarette ortalama ne bırakır?',
+  cus:['Elif Hanım','EH'],
+  c:[[{f:'cus',t:'Bu hafta saç boyası için yer var mı?',h:'09:13'},{f:'out',t:'Perşembe 10:30 ve Cuma 15:00 boş. Boya yaklaşık 2 saat sürüyor. Hangisini ayırayım?',h:'09:13'}],
+     [{f:'cus',t:'Cumartesi fön için yer var mı?',h:'13:40'},{f:'out',t:'Cumartesi 12:00 ve 16:30 boş.',h:'13:40'},{f:'cus',t:'12:00',h:'13:41'},{f:'out',t:'Cumartesi 12:00 fön randevunuz oluşturuldu ✓ Görüşmek üzere!',h:'13:41'}],
+     [{f:'out',t:'Merhaba Elif Hanım, yarın 12:00\'de randevunuz var. Gelemeyecekseniz "iptal" yazın, saatinizi bekleyen müşterimize verelim.',h:'18:05'},{f:'cus',t:'Maalesef gelemeyeceğim, iptal',h:'18:11'},{f:'out',t:'İptal ettim ✓ Saatinizi bekleme listesindeki müşterimize teklif ettim. Bir dahaki sefere!',h:'18:11'}],
+     [{f:'cus',t:'Gelin başı için fiyat alabilir miyim?',h:'23:47'},{f:'out',t:'Tebrikler! Gelin başı paketimizde prova da var. Fiyat listemizi hemen gönderiyorum. Prova için bir saat de ayırayım mı?',h:'23:47'},{f:'cus',t:'Olur, hafta içi akşam',h:'23:49'},{f:'out',t:'Salı 18:30\'u sizin için ayırdım ✓ İyi geceler.',h:'23:49'}]],
+  rep:[['Cevaplanan mesaj','63'],['Alınan randevu','22'],['İptalden sonra dolan saat','4'],['Google\'a yorum bırakan','7 kişi']]},
+ klinik:{label:'Klinik',hint:'Diş, diyetisyen, fizyoterapi',biz:'Kliniğiniz',val:2500,valLabel:'Bir hasta size ortalama ne kazandırır?',
+  cus:['Murat Bey','MB'],
+  c:[[{f:'cus',t:'Dişim çok ağrıyor, bugün bakabilir misiniz?',h:'09:13'},{f:'out',t:'Geçmiş olsun. Bugün 16:15\'te muayene için yerimiz var. Sizin için ayırayım mı?',h:'09:13'}],
+     [{f:'cus',t:'Diş taşı temizliği için randevu almak istiyorum',h:'13:40'},{f:'out',t:'Çarşamba 09:30 ya da Perşembe 17:00 uygun.',h:'13:40'},{f:'cus',t:'Perşembe',h:'13:42'},{f:'out',t:'Perşembe 17:00 randevunuz oluşturuldu ✓ Kliniğimizin konumunu gönderiyorum.',h:'13:42'}],
+     [{f:'out',t:'Merhaba Murat Bey, yarın 17:00\'de diş temizliği randevunuz var. Gelemeyecekseniz "iptal" yazmanız yeterli.',h:'18:05'},{f:'cus',t:'Tamamdır, teşekkürler',h:'18:30'}],
+     [{f:'cus',t:'İmplant için ön görüşme yapıyor musunuz?',h:'23:47'},{f:'out',t:'Evet. Hekimimiz önce muayene edip size özel bir plan çıkarıyor. Muayene için bir saat ayırayım mı?',h:'23:47'},{f:'cus',t:'Ayırın, cuma olur',h:'23:48'},{f:'out',t:'Cuma 11:00\'i sizin için ayırdım ✓ İyi geceler.',h:'23:48'}]],
+  rep:[['Cevaplanan mesaj','58'],['Alınan randevu','19'],['Kontrol zamanı hatırlatılan','12 hasta'],['Dönüş bekleyen','2 kişi']]},
+ okul:{label:'Okul ve Kreş',hint:'Anaokulu, kreş, kurs merkezi',biz:'Okulunuz',val:9000,valLabel:'Yeni bir kayıt size aylık ortalama ne kazandırır?',
+  cus:['Selin Hanım','SH'],
+  c:[[{f:'cus',t:'4 yaşındaki oğlum için kayıt bilgisi almak istiyorum',h:'09:14'},{f:'out',t:'Çok sevindik! 4 yaş grubumuzda yerimiz var. Okulumuzu görmek ister misiniz? Salı 10:00 ya da Perşembe 14:00\'te okul gezisi yapabiliriz.',h:'09:14'}],
+     [{f:'cus',t:'Perşembe gelebiliriz',h:'13:40'},{f:'out',t:'Harika! Perşembe 14:00 okul geziniz oluşturuldu ✓ Müdürümüz sizi karşılayacak.',h:'13:40'},{f:'cus',t:'Servisiniz bizim mahalleye geliyor mu?',h:'13:42'},{f:'out',t:'Hangi mahallede oturuyorsunuz? Hemen servis güzergâhımıza bakayım.',h:'13:42'}],
+     [{f:'out',t:'Değerli velimiz, yarın piknik etkinliğimiz var. Çocuğumuzun şapkasını ve suyunu unutmayalım ☀️',h:'18:05'},{f:'cus',t:'Teşekkürler, hazırladık',h:'18:40'}],
+     [{f:'cus',t:'Yarın oğlum hasta, gelemeyecek',h:'23:47'},{f:'out',t:'Geçmiş olsun! Öğretmenine ilettim ✓ Yarınki etkinliklerden fotoğrafları size göndereceğiz.',h:'23:47'}]],
+  rep:[['Cevaplanan veli mesajı','47'],['Ayarlanan okul gezisi','6'],['Yeni kayıt görüşmesi','4'],['Velilere giden hatırlatma','120']]},
+ usta:{label:'Usta ve Servis',hint:'Kombi, klima, tadilat, oto',biz:'Servisiniz',val:2000,valLabel:'Bir iş size ortalama ne kazandırır?',
+  cus:['Hakan Bey','HB'],
+  c:[[{f:'cus',t:'Kombim su akıtıyor, bugün gelebilir misiniz?',h:'09:13'},{f:'out',t:'Geçmiş olsun. Bir fotoğrafını gönderebilir misiniz? Bugün 15:00-17:00 arası ustamız müsait.',h:'09:13'}],
+     [{f:'cus',t:'Fotoğrafı attım, 15:00 olur',h:'13:40'},{f:'out',t:'Bugün 15:00-17:00 servis kaydınız oluşturuldu ✓ Adresinizi yazar mısınız?',h:'13:40'},{f:'cus',t:'Bağlar Mah. Gül Sk. No 12',h:'13:41'},{f:'out',t:'Not aldım. Usta yola çıkınca size haber vereceğim.',h:'13:41'}],
+     [{f:'out',t:'Ustamız yola çıktı, yaklaşık 20 dakikaya oradayız 🚐',h:'14:45'},{f:'cus',t:'Süper, bekliyorum',h:'14:46'}],
+     [{f:'cus',t:'Kombi bakımı ne kadar tutuyor?',h:'23:47'},{f:'out',t:'Yıllık bakım fiyatımızı gönderiyorum. Kış gelmeden yaptırmak isterseniz bu hafta için yer ayırabilirim.',h:'23:47'},{f:'cus',t:'Cumartesi sabah olur',h:'23:48'},{f:'out',t:'Cumartesi 10:00 bakım kaydınız oluşturuldu ✓ İyi geceler.',h:'23:48'}]],
+  rep:[['Cevaplanan mesaj','52'],['Açılan servis kaydı','17'],['"Usta yolda" bildirimi','17'],['Google\'a yorum bırakan','5 kişi']]}
+};
+const ORDER=['emlak','guzellik','klinik','okul','usta','genel'];
+const STEPS=[
+ {time:'09:12',tag:'Cevapsız arama',h:'Telefona yetişemediniz.',p:'Sekreter birkaç saniye içinde WhatsApp\'tan yazdı. Müşteri beklemedi, başka yere gitmedi.',sun:.18,col:'#FFB547'},
+ {time:'13:40',tag:'Randevu',h:'Siz işinizin başındasınız.',p:'Sekreter boş saatlerinizi biliyor. Randevuyu kendisi ayarladı ve takviminize yazdı.',sun:.5,col:'#FFC94A'},
+ {time:'18:05',tag:'Hatırlatma',h:'Kimse randevuyu unutmuyor.',p:'Bir gün önce nazik bir hatırlatma gitti. Gelemeyecek olan önceden haber verdi, saatiniz boş kalmadı.',sun:.84,col:'#FF7A4D'},
+ {time:'23:47',tag:'Gece mesajı',h:'Siz uyurken dükkân açık.',p:'Gece yarısı gelen soru cevapsız kalmadı. Sabah kalktığınızda müşteri sizi bekliyor.',sun:.62,col:'#F6F2EA'},
+ {time:'Pzt 08:00',tag:'Haftalık rapor',h:'Pazartesi sabahı, kahvenizin yanında.',p:'Geçen hafta neler oldu, kim dönüş bekliyor? Hepsi tek mesajla telefonunuzda.',sun:.12,col:'#FFB547'}
+];
+let cur='genel';
+
+/* ---------- WA LINKS ---------- */
+function setLinks(){
+  $$('.wa-link').forEach(a=>{
+    const extra=a.dataset.msg?' '+a.dataset.msg:'';
+    const sec=cur!=='genel'?' ('+S[cur].label+')':'';
+    a.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(BASEMSG+sec+extra);
+  });
+}
+
+/* ---------- CHAT ENGINE ---------- */
+function bars(){let s='';for(let i=0;i<22;i++)s+=`<span style="height:${4+Math.round(Math.abs(Math.sin(i*1.7))*14)}px"></span>`;return s}
+function bubble(box,m){
+  const d=document.createElement('div');
+  if(m.f==='sys'){d.className='b sys';d.textContent=m.t}
+  else if(m.f==='rep'){
+    d.className='b rep';
+    d.innerHTML=`<span class="tag">Örnek rapor</span><h5>Geçen haftanız</h5><ul>${m.r.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul><i>08:00 <b class="tick">✓✓</b></i>`;
+  }else if(m.f==='voice'){
+    d.className='b out voice';d.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24"><path fill="#0B6E4F" d="M8 5v14l11-7z"/></svg><div class="wave">${bars()}</div><small style="font-size:.62rem;color:#667">${m.t}</small>`;
+  }else{
+    d.className='b '+m.f;
+    const span=document.createElement('span');span.textContent=m.t;d.appendChild(span);
+    const it=document.createElement('i');it.innerHTML=(m.h||'')+(m.f==='out'?' <b class="tick">✓✓</b>':'');d.appendChild(it);
+  }
+  box.appendChild(d);
+  requestAnimationFrame(()=>{d.classList.add('in');box.scrollTop=box.scrollHeight});
+}
+function typing(box,left){const t=document.createElement('div');t.className='typing'+(left?' l':'');t.innerHTML='<span></span><span></span><span></span>';box.appendChild(t);box.scrollTop=box.scrollHeight;return t}
+async function play(box,msgs,tok,clear=true){
+  if(clear)box.innerHTML='';
+  for(const m of msgs){
+    if(tok.dead)return false;
+    const isMe=(m.f==='out'||m.f==='rep');
+    const isLeft=(m.f==='cus');
+    if(m.f!=='sys'){
+      const ty=typing(box,isLeft);
+      await wait(isMe?Math.min(1900,600+(m.t?m.t.length*14:900)):900);
+      ty.remove();
+    }else await wait(400);
+    if(tok.dead)return false;
+    bubble(box,m);
+    await wait(650);
+  }
+  return true;
+}
+
+/* ---------- VIEW (müşteri / patron) ---------- */
+let view='cus';
+const H1={cus:'<span class="l1">Telefonunuz <em>çalıyor.</em></span><span class="l2">Siz müsait değilsiniz.</span><span class="l3">Sorun değil.</span>',
+ boss:'<span class="l1">Siz <em>işinizdesiniz.</em></span><span class="l2">Telefona bakmadınız.</span><span class="l3">Hiçbir şey kaçmadı.</span>'};
+const LEAD={cus:$('#heroLead').innerHTML,
+ boss:'Patron gözüyle <strong>Dijital Sekreter</strong> böyle görünür: Gün boyu ne olduysa size kısa ve net mesajlarla bildirir. Bir şey değiştirmek isterseniz ona yazarsınız. <strong>Bu kadar.</strong>'};
+
+/* ---------- HERO ---------- */
+const hero=$('.hero');let heroDone=false,heroTok={};
+async function runHero(){
+  if(heroDone)return;heroDone=true;
+  heroTok.dead=true;const tok=heroTok={};
+  $('#heroPhone').classList.remove('ring');
+  $('#heroCall').classList.add('gone');hero.classList.add('done');
+  $('#heroBtn').textContent='Bir daha izleyin';
+  const box=$('#heroMsgs');box.innerHTML='';
+  if(view==='boss'){
+    $('#heroName').textContent='Dijital Sekreterim';$('#heroAv').textContent='DS';$('#heroSub').textContent='size çalışıyor';
+    await wait(400);
+    await play(box,[{f:'cus',t:'Günaydın! Bugün 6 randevunuz var, ilki 10:00\'da. Hepsine hatırlatma gitti ✓',h:'08:00'},{f:'cus',t:'09:12 · Ayşe Hanım aradı, açamadınız. Ona WhatsApp\'tan yazdım, cuma 15:30\'a randevu aldı ✓',h:'09:14'},{f:'out',t:'Süpersin 👍',h:'09:20'},{f:'cus',t:'Rica ederim. Akşam size günün özetini göndereceğim.',h:'09:20'}],tok);
+    return;
+  }
+  $('#heroName').textContent='Ayşe Yılmaz';$('#heroAv').textContent='AY';$('#heroSub').textContent='çevrimiçi';
+  await wait(500);
+  if(!await play(box,[{f:'sys',t:'Cevapsız arama · 09:12'},FIRST],tok))return;
+  $('#st1').classList.add('show');
+  if(!await play(box,[{f:'cus',t:'Bu hafta için randevu alabilir miyim?',h:'09:13'},{f:'out',t:'Tabii! Perşembe 11:00 ya da Cuma 15:30 boş. Hangisi size uyar?',h:'09:13'},{f:'cus',t:'Cuma olsun',h:'09:14'},{f:'out',t:'Cuma 15:30 randevunuz oluşturuldu ✓ Bir gün önce size hatırlatacağım.',h:'09:14'}],tok,false))return;
+  $('#st2').classList.add('show');
+}
+function resetHero(){heroDone=false;$('#heroMsgs').innerHTML='';$('#st1').classList.remove('show');$('#st2').classList.remove('show')}
+$('#heroBtn').addEventListener('click',()=>{resetHero();runHero()});
+function setView(v){
+  view=v;document.documentElement.classList.toggle('pv',v==='boss');
+  $$('.viewtog button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  $('#heroH1').innerHTML=H1[v];$('#heroLead').innerHTML=LEAD[v];
+  $('#viewHint').textContent=v==='boss'?'← Müşteri gözüyle geri dönün':'Aynı sayfayı patron gözüyle görün →';
+  resetHero();runHero();
+  if(dayStarted)goStep(step,true);
+}
+$$('.viewtog button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+$('#viewHint').addEventListener('click',()=>{setView(view==='boss'?'cus':'boss');document.getElementById('ust').scrollIntoView({behavior:'smooth'})});
+setTimeout(()=>{if(!heroDone)runHero()},still?400:5200);
+
+/* ---------- MARQUEE ---------- */
+const MQ=['“Yarın 14:00 müsait misiniz?”','“Fiyat alabilir miyim?”','“Kaça kadar açıksınız?”','“Cumartesi yer var mı?”','“Konum atar mısınız?”','“Randevumu iptal etmem lazım”','“Hâlâ satılık mı?”','“Bugün gelebilir misiniz?”'];
+$('#mq').innerHTML=[...MQ,...MQ].map(t=>`<span>${t}</span>`).join('');
+
+/* ---------- SECTORS ---------- */
+const grid=$('#sectors');
+grid.innerHTML=ORDER.map(k=>`<button class="sector" data-k="${k}" aria-pressed="${k===cur}">${ICON[k]}<b>${S[k].label}</b><small>${S[k].hint}</small></button>`).join('');
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('.sector');if(!b)return;
+  cur=b.dataset.k;
+  $$('.sector').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#sectorNote').textContent=cur==='genel'?'Harika. Örnekler genel randevulu işlere göre hazırlandı ↓':`Harika. Aşağıdaki bütün örnekler artık ${S[cur].label.toLowerCase()} işine göre ↓`;
+  setLinks();applyCalc();renderCmds();
+  $('#fBiz').value=S[cur].label;formLink();
+  goStep(0,true);
+});
+
+/* ---------- DAY ---------- */
+const day=$('#gun'),chips=$('#chips');let step=0,dayTok={},dayAuto=true,dayVisible=false,dayStarted=false,progT=null;
+chips.innerHTML=STEPS.map((s,i)=>`<button class="chip" data-i="${i}" aria-current="${i===0}"><span>${s.time}</span></button>`).join('');
+chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)goStep(+c.dataset.i,true)});
+$('#dayNext').addEventListener('click',()=>goStep((step+1)%STEPS.length,true));
+$('#dayPause').addEventListener('click',e=>{dayAuto=!dayAuto;e.target.textContent=dayAuto?'Durdur':'Devam et';e.target.setAttribute('aria-pressed',!dayAuto);if(dayAuto)goStep(step,true)});
+const arc=$('#arc'),sun=$('#sun');
+function placeSun(f,col){const L=arc.getTotalLength();const p=arc.getPointAtLength(L*f);sun.setAttribute('cx',p.x);sun.setAttribute('cy',p.y);sun.setAttribute('fill',col)}
+async function goStep(i,manual){
+  dayTok.dead=true;const tok=dayTok={};step=i;
+  const s=STEPS[i],d=S[cur];
+  day.className='sec day s'+i;
+  placeSun(s.sun,s.col);
+  $$('.chip').forEach((c,j)=>c.setAttribute('aria-current',j===i));
+  const tx=$('#stepText');tx.classList.add('out');
+  await wait(300);if(tok.dead)return;
+  $('#clock').innerHTML=s.time.startsWith('Pzt')?'<small>Pzt</small>08:00':s.time;
+  $('#stepTag').textContent=s.tag;$('#stepH').textContent=s.h;$('#stepP').textContent=s.p;
+  tx.classList.remove('out');
+  const rep=i===4,pv=view==='boss';
+  $('#dayName').textContent=(rep||pv)?'Dijital Sekreterim':d.cus[0];
+  $('#dayAv').textContent=(rep||pv)?'DS':d.cus[1];
+  $('#daySub').textContent=rep?'size özel rapor':pv?'size çalışıyor':'çevrimiçi';
+  const cn=d.cus[0];
+  const PV=[
+   [{f:'cus',t:`09:12 · ${cn} aradı, açamadınız. Hemen WhatsApp'tan yazdım, sorusunu cevapladım ✓`,h:'09:14'},{f:'out',t:'Teşekkürler 🙏',h:'09:30'}],
+   [{f:'cus',t:`13:41 · ${cn} için yeni kayıt: cumartesi 14:00. Takviminize yazdım ✓`,h:'13:41'}],
+   [{f:'cus',t:'18:05 · Yarınki 5 kişiye hatırlatma gönderdim. 1 kişi iptal etti, saati bekleme listesindeki müşteriye verdim ✓',h:'18:12'}],
+   [{f:'cus',t:`23:48 · Gece ${cn} bir soru sordu, cevapladım. Sabah 10'dan sonra aranmak istiyor, listenize ekledim.`,h:'23:48'}]
+  ];
+  const msgs=rep?[{f:'rep',r:d.rep}]:pv?PV[i]:i===0?[{f:'sys',t:'Cevapsız arama · 09:12'},FIRST,...d.c[0]]:d.c[i];
+  const prog=$('#prog');prog.style.transition='none';prog.style.width='0';
+  const ok=await play($('#dayMsgs'),msgs,tok);
+  if(!ok||tok.dead)return;
+  if(!dayAuto)return;
+  const hold=still?6000:3600;
+  requestAnimationFrame(()=>{prog.style.transition=`width ${hold}ms linear`;prog.style.width='100%'});
+  await new Promise(r=>setTimeout(r,hold));
+  if(tok.dead||!dayAuto)return;
+  if(!dayVisible){dayStarted=false;return}
+  goStep((i+1)%STEPS.length);
+}
+
+/* ---------- BOSS ---------- */
+const CMDI={
+ a:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ b:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+ c:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+ d:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'
+};
+function cmdData(){
+  const n=cur==='emlak'?'gösterim':cur==='okul'?'görüşme':cur==='usta'?'servis':'randevu';
+  return [
+   {k:'a',l:'“Cumartesi kapalıyız, herkese haber ver”',m:[{f:'cus',t:'Cumartesi kapalıyız, herkese haber ver',h:'10:02'},{f:'out',t:`Tamam. Cumartesi ${n} kaydı olan 4 kişiye haber verdim. 3'ü yeni saat seçti, 1 kişi pazartesi dönüş bekliyor ✓`,h:'10:03'}]},
+   {k:'b',l:'“Yarın programım ne?”',m:[{f:'cus',t:'Yarın programım ne?',h:'19:30'},{f:'out',t:`Yarın 4 ${n} kaydınız var:\n10:00 Zeynep H.\n11:30 Murat B.\n14:00 Elif H.\n16:30 Hakan B.\nHepsine hatırlatma gönderildi ✓`,h:'19:30'}]},
+   {k:'c',l:'“Ayşe Hanım\'ı cuma 15:00\'e yaz”',m:[{f:'cus',t:'Ayşe Hanım\'ı cuma 15:00\'e yaz',h:'12:15'},{f:'out',t:'Ayşe Hanım cuma 15:00\'e yazıldı ✓ Kendisine onay mesajı da gönderdim.',h:'12:15'}]},
+   {k:'d',l:'Sesli mesaj bırakın',m:[{f:'voice',t:'0:07'},{f:'out',t:'Sesli mesajınızı anladım: "Bu ay gelmeyenlere bir hatırlatma at." İzin vermiş 11 müşteriye nazik bir mesaj hazırladım. Göndereyim mi?',h:'09:41'},{f:'cus',t:'Gönder',h:'09:42'},{f:'out',t:'Gönderildi ✓ Cevap verenleri size bildireceğim.',h:'09:42'}]}
+  ];
+}
+let bossTok={};
+function renderCmds(){
+  const C=cmdData();
+  $('#cmds').innerHTML=C.map((c,i)=>`<button class="cmd" data-i="${i}" aria-pressed="false">${CMDI[c.k]}<span>${c.l}</span></button>`).join('');
+}
+$('#cmds').addEventListener('click',e=>{
+  const b=e.target.closest('.cmd');if(!b)return;
+  $$('.cmd').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  runBoss(+b.dataset.i);
+});
+function bossFix(msgs){return msgs.map(m=>{
+  // patron = sağ (gönderen), sekreter = sol
+  if(m.f==='cus')return {...m,f:'out'};
+  if(m.f==='out')return {...m,f:'cus'};
+  return m;})}
+async function runBoss(i){
+  bossTok.dead=true;const tok=bossTok={};
+  const box=$('#bossMsgs');
+  box.innerHTML='';
+  const msgs=cmdData()[i].m;
+  // patron mesajları hızlı, sekreter yazıyor animasyonlu
+  for(const m of msgs){
+    if(tok.dead)return;
+    const fromBoss=(m.f==='cus'||m.f==='voice');
+    if(!fromBoss){const ty=typing(box,true);await wait(Math.min(1800,700+m.t.length*12));ty.remove()}
+    else await wait(350);
+    if(tok.dead)return;
+    const mm=m.f==='voice'?m:bossFix([m])[0];
+    bubble(box,mm);
+    await wait(600);
+  }
+}
+renderCmds();
+$('#bossMsgs').style.whiteSpace='pre-line';
+
+/* ---------- CALC ---------- */
+const r1=$('#r1'),r2=$('#r2'),dots=$('#dots');
+dots.innerHTML='<i></i>'.repeat(60);
+const fmt=n=>Math.round(n).toLocaleString('tr-TR')+' ₺';
+let shown=0,animF=null;
+function calc(){
+  const a=+r1.value,v=+r2.value;
+  $('#o1').textContent=a;$('#o2').textContent=fmt(v);
+  const lost=Math.round(a*26*0.2);
+  const money=lost*v;
+  $('#lostTxt').textContent=`kaybediliyor · ayda yaklaşık ${lost} müşteri, yılda ${fmt(money*12)}`;
+  $$('#dots i').forEach((d,i)=>d.classList.toggle('on',i<Math.min(lost,60)));
+  cancelAnimationFrame(animF);const from=shown,to=money,t0=performance.now();
+  const tick=t=>{const k=Math.min(1,(t-t0)/(still?1:600));shown=from+(to-from)*(1-Math.pow(1-k,3));$('#money').textContent=fmt(shown);if(k<1)animF=requestAnimationFrame(tick)};
+  animF=requestAnimationFrame(tick);
+}
+function applyCalc(){r2.value=S[cur].val;$('#valLabel').textContent=S[cur].valLabel;calc()}
+r1.addEventListener('input',calc);r2.addEventListener('input',calc);
+
+/* ---------- STAGE WORDS ---------- */
+$$('.stage .big').forEach(p=>{const w=p.textContent.split(' ');p.innerHTML=w.map((x,i)=>`<span class="w" style="transition-delay:${i*45}ms">${x}</span>`).join(' ');p.classList.add('rv')});
+
+/* ---------- MOMENTS ---------- */
+const MOM=[
+ ['Sal 23:47','Emlak','"Krediye uygun mu?" diye soruldu','Cevaplandı, ertesi gün ev gösterimi ayarlandı'],
+ ['Sal 09:12','Kuaför','Cevapsız arama','4 saniyede WhatsApp\'tan yazıldı, boya randevusu alındı'],
+ ['Pzt 18:05','Klinik','Yarınki 9 hastaya hatırlatma','1 iptal geldi, saat bekleme listesinden doldu'],
+ ['Çar 07:30','Okul','"Servis kaçta geçiyor?"','Güzergâh ve saat bilgisi gönderildi'],
+ ['Çar 13:40','Usta','Kombi arızasının fotoğrafı geldi','Aynı gün servis kaydı açıldı'],
+ ['Per 22:15','Emlak','Yabancı alıcı İngilizce yazdı','Kendi dilinde cevaplandı'],
+ ['Per 16:02','Kuaför','Gelin başı fiyatı sorulup cevap gelmedi','2 gün sonra nazik takip, prova alındı'],
+ ['Cum 11:20','Klinik','Kontrol zamanı gelen 12 hasta','Hatırlatıldı, 7\'si randevu aldı'],
+ ['Cum 19:45','Okul','"Yarın oğlum hasta"','Öğretmene iletildi'],
+ ['Cmt 10:05','Usta','"Usta nerede?"','"Yolda, 20 dakika" bildirimi gitti'],
+ ['Cmt 21:30','Diğer','"Kaça kadar açıksınız?"','Cevaplandı, ertesi sabaha randevu yazıldı'],
+ ['Pzt 08:00','Patron','Haftalık rapor','41 mesaj, 9 randevu, 3 kişi dönüş bekliyor']
+];
+$('#mlist').innerHTML=MOM.map(m=>`<li><time>${m[0]}</time><span class="tag">${m[1]}</span><span class="what">${m[2]}</span><span class="res">${m[3]}</span></li>`).join('');
+
+/* ---------- MESSAGE FORM ---------- */
+$('#fBiz').innerHTML='<option value="">Seçin</option>'+ORDER.map(k=>`<option>${S[k].label}</option>`).join('');
+function formLink(){
+  const n=$('#fName').value.trim(),b=$('#fBiz').value,m=$('#fMsg').value.trim();
+  let t='Merhaba, Dijital Sekreter hakkında bilgi almak istiyorum.';
+  if(n)t+='\nAdım: '+n;if(b)t+='\nİşim: '+b;if(m)t+='\n'+m;
+  $('#fSend').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
+}
+['input','change'].forEach(ev=>$('#msgform').addEventListener(ev,formLink));formLink();
+
+/* ---------- OBSERVERS ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+new IntersectionObserver(es=>es.forEach(e=>{
+  dayVisible=e.isIntersecting;
+  if(dayVisible&&!dayStarted){dayStarted=true;goStep(step)}
+}),{threshold:.3}).observe(day);
+let bossStarted=false;
+new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting&&!bossStarted){bossStarted=true;$$('.cmd')[0].setAttribute('aria-pressed','true');runBoss(0)}
+}),{threshold:.35}).observe($('#patron'));
+
+/* ---------- A11Y ---------- */
+$('#bigBtn').addEventListener('click',e=>{const on=document.documentElement.classList.toggle('big');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Aa Normal yazı':'Aa Büyük yazı'});
+$('#stillBtn').addEventListener('click',e=>{still=!still;document.documentElement.classList.toggle('still',still);e.target.setAttribute('aria-pressed',still);e.target.textContent=still?'Hareketi aç':'Hareketi durdur'});
+
+/* ---------- INIT ---------- */
+if(window.innerHeight>1600){document.querySelector('.mbar').style.display='none';document.querySelector('.viewtog').style.display='none'}
+$$('.sector')[ORDER.indexOf('genel')].setAttribute('aria-pressed','false');
+setLinks();applyCalc();placeSun(STEPS[0].sun,STEPS[0].col);
+$('#stepH').textContent=STEPS[0].h;$('#stepP').textContent=STEPS[0].p;
+})();
+</script>
+</body>
+</html>
