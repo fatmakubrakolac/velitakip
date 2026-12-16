@@ -563,6 +563,17 @@ footer .legal{border-top:0;padding-top:30px;display:block;font-size:.8rem;opacit
 }
 .fulllink{display:inline-flex;margin-top:18px;font-weight:700;color:var(--violet);text-decoration:underline;text-underline-offset:4px}
 .simpage .sec-head h2{font-size:clamp(38px,5vw,70px)}
+.kind{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-6px 0 22px}
+.kind span{font-weight:700;font-size:.85rem;margin-right:4px;opacity:.75}
+.kind button{min-height:44px;padding:0 16px;border-radius:999px;background:rgba(20,24,58,.08);font-weight:700;font-size:.85rem}
+.kind button[aria-pressed="true"]{background:var(--violet);color:#fff}
+.day.s3 .kind button{background:rgba(255,255,255,.12)}
+.day.s3 .kind button[aria-pressed="true"]{background:var(--violet)}
+.day-note{font-size:.8rem;opacity:.65;margin-top:26px}
+.b.rep i{text-align:left;margin-top:8px}
+.msgform .small a{color:#fff}
+@media (max-width:640px){.kind button{flex:1 1 auto}}
+.final .moon{display:none}
 
 .a11y{display:none!important}
 </style>
@@ -633,6 +644,44 @@ footer .legal{border-top:0;padding-top:30px;display:block;font-size:.8rem;opacit
       <article><h3><span>02</span>Defterde kalan numara</h3><p class="big">"Sonra ararım" denen veli, yoğun bir günün arasında listeden düşüyor.</p></article>
       <article><h3><span>03</span>İkinci adım yok</h3><p class="big">Bir kez aranıp ulaşılamayan veliye çoğu zaman bir daha dönülmüyor.</p></article>
     </div>
+  </div>
+</section>
+
+<section class="sec day" id="gun">
+  <svg class="sky" viewBox="0 0 620 320" aria-hidden="true">
+    <g class="stars" fill="#F6F2EA"><circle cx="80" cy="60" r="2"/><circle cx="160" cy="30" r="1.5"/><circle cx="300" cy="50" r="2.2"/><circle cx="420" cy="24" r="1.5"/><circle cx="520" cy="80" r="2"/><circle cx="250" cy="110" r="1.4"/><circle cx="470" cy="150" r="1.6"/></g>
+    <path class="arc" id="arc" d="M30 300 Q310 -120 590 300"/>
+    <circle class="sun" id="sun" r="34" cx="80" cy="220" fill="#FFB547"/>
+  </svg>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Kayıt döneminde bir gün</span>
+      <h2 class="disp">Siz derstesiniz. Veli Takip iş başında.</h2>
+    </div>
+    <div class="kind rv" role="group" aria-label="Kurum türü"><span>Kurumunuz:</span><button type="button" data-k="kres" aria-pressed="true">Kreş / Anaokulu</button><button type="button" data-k="kurs" aria-pressed="false">Kurs / Etüt</button><button type="button" data-k="spor" aria-pressed="false">Spor / Sanat</button></div>
+    <div class="chips" id="chips" role="group" aria-label="Günün saatleri"></div>
+    <div class="day-grid">
+      <div>
+        <div class="fade" id="stepText">
+          <div class="clock" id="clock">09:00</div>
+          <span class="step-tag" id="stepTag"></span>
+          <h3 class="step-h" id="stepH"></h3>
+          <p class="step-p" id="stepP"></p>
+        </div>
+        <div class="progress"><i id="prog"></i></div>
+        <div class="day-ctrl"><button type="button" id="dayPause" aria-pressed="false">Durdur</button><button type="button" id="dayNext">Sonraki saat →</button></div>
+      </div>
+      <div class="phone-col">
+        <div class="phone">
+          <div class="screen">
+            <div class="wa-head"><div class="av" id="dayAv">ÖA</div><div><b id="dayName">Örnek Anaokulu</b><small id="daySub">WhatsApp</small></div></div>
+            <div class="msgs" id="dayMsgs" aria-live="polite"></div>
+            <div class="wa-input"><div>Mesaj</div><span><svg viewBox="0 0 24 24"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="day-note">Örnek akış. İsimler örnektir; mesajlar kurumunuzun diliyle yazılır.</p>
   </div>
 </section>
 
@@ -728,7 +777,7 @@ footer .legal{border-top:0;padding-top:30px;display:block;font-size:.8rem;opacit
 <section class="sec" style="padding-top:0">
   <div class="wrap">
     <div class="founder rv">
-      <div class="mono">KK</div>
+      <img class="ph" src="data:image/webp;base64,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" alt="Kübra Kolaç">
       <div>
         <blockquote>"Eğitim kurumlarında gördüğüm en büyük açık şu: başvuru geliyor ama takibi yapılamıyor. Gizli Veli Testi bu açığı görmenin en kısa yolu."</blockquote>
         <cite>Kübra Kolaç · Dijital Büyüme Danışmanı, Ben Dijital · Serdivan / Sakarya</cite>
@@ -759,7 +808,17 @@ footer .legal{border-top:0;padding-top:30px;display:block;font-size:.8rem;opacit
     <h2 class="disp">Bu kayıt döneminde <span>hiçbir veli cevapsız kalmasın.</span></h2>
     <p>Önce ücretsiz Gizli Veli Testi ile kurumunuzun bugünkü durumunu görün, sonra karar verin.</p>
     <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener" style="min-height:68px;font-size:1.15rem;padding:0 2em"><svg><use href="#i-wa"/></svg>Ücretsiz Gizli Veli Testi</a>
-    <p class="small-note">Ya da <a class="form-link" href="#" target="_blank" rel="noopener">1 dakikalık formu doldurun</a>, ben size döneyim.</p>
+    <form class="msgform" id="msgform" onsubmit="return false">
+      <h3>Ya da bilgileri yazın, test hemen başlasın.</h3>
+      <p>Üç kutuyu doldurun. Gönder'e bastığınızda WhatsApp açılır, mesajınız hazır yazılmış olur.</p>
+      <div class="frow">
+        <label>Kurumunuzun adı<input id="fName" type="text" placeholder="Örn: Papatya Anaokulu" autocomplete="organization"></label>
+        <label>Şehir / ilçe<input id="fCity" type="text" placeholder="Örn: Serdivan, Sakarya" autocomplete="address-level2"></label>
+      </div>
+      <label>Kurum türü<select id="fType"><option>Kreş / Anaokulu</option><option>Kurs merkezi</option><option>LGS / YKS hazırlık</option><option>Etüt merkezi</option><option>Spor okulu</option><option>Dans / pilates stüdyosu</option><option>Dil / sanat okulu</option><option>Diğer</option></select></label>
+      <a class="btn btn-wa" id="fSend" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Testi WhatsApp'tan başlatın</a>
+      <p class="small">Ya da <a class="form-link" href="#" target="_blank" rel="noopener">1 dakikalık formu doldurun</a>, ben size döneyim.</p>
+    </form>
   </div>
 </section>
 <footer>
@@ -823,6 +882,61 @@ async function play(k){
 }
 document.querySelectorAll('.scene-tog button').forEach(function(b){b.addEventListener('click',function(){play(+b.dataset.s)})});
 if(box)play(0);
+
+/* day timeline */
+var dayEl=$('#gun');
+if(dayEl){
+var KD={
+ kres:{n:'Örnek Anaokulu',a:'ÖA',v:'Ayşe Hanım',q:'4 yaşındaki kızım için ön kayıt bilgisi alabilir miyim?',w:'tanışma günü',p:'4 yaş · tam gün'},
+ kurs:{n:'Örnek Kurs Merkezi',a:'ÖK',v:'Mehmet Bey',q:'Oğlum 8. sınıf, LGS grubunuzda yer var mı?',w:'ücretsiz seviye tespit sınavı',p:'8. sınıf · LGS'},
+ spor:{n:'Örnek Spor Okulu',a:'ÖS',v:'Elif Hanım',q:'6 yaşındaki kızım için yüzme kursu ne zaman başlıyor?',w:'deneme dersi',p:'6 yaş · yüzme'}
+};
+var kind='kres';
+var STEPS=[
+ {time:'09:00',sun:.18,col:'#FFB547',tag:'Sabah listesi',h:'Güne kimin aranacağını bilerek başlıyorsunuz.',p:'Her sabah telefonunuza tek mesaj gelir: bugün aranması gereken veliler, saatleri ve notlarıyla.',
+  m:function(d){return [['out','📋 Bugün aranacaklar (3)\n1. '+d.v+' · 12:00 · '+d.p+'\n2. Can Y. · 10:00\n3. Zeynep K. · ikinci görüşme','09:00']]},boss:1},
+ {time:'13:10',sun:.45,col:'#FFC24A',tag:'Yeni başvuru',h:'Veli formu doldurdu. Bir dakika içinde cevap gitti.',p:'Siz dersteyken kurumunuz adına sıcak bir karşılama mesajı gider. Size de "yeni başvuru" bildirimi düşer.',
+  m:function(d){return [['cus',d.q,'13:10'],['out','Merhaba '+d.v+' 👋 Başvurunuz bize ulaştı, teşekkürler. Sizi bugün hangi saatte arayalım? Bu arada '+d.w+' için de yerinizi ayırabiliriz.','13:11 <span class="tick">✓✓</span>'],['sys','Müdüre bildirim gitti']]}},
+ {time:'18:30',sun:.75,col:'#FF8A4C',tag:'3. gün takibi',h:'Karar vermeyen veli unutulmuyor.',p:'3 gün önce yazıp dönmeyen veliye kısa, tek soruluk bir hatırlatma gider. "DUR" yazan ya da kayıt olan veliye takip durur.',
+  m:function(d){return [['out',d.v+', '+d.w+' için cumartesi 11:00 uygun mu? Yerinizi ayırayım mı?','18:30 <span class="tick">✓✓</span>'],['cus','Evet, gelelim 🙂','18:42'],['out','Harika, cumartesi 11:00 için yerinizi ayırdım ✓','18:42 <span class="tick">✓✓</span>']]}},
+ {time:'21:47',sun:.98,col:'#C9CBE6',tag:'Mesai sonrası',h:'Gece yazan veli sabahı beklemiyor.',p:'Veliler çoğu zaman akşam yazar. Cevap anında gider; siz sabah sadece kimi arayacağınızı görürsünüz.',
+  m:function(d){return [['cus','Merhaba, geç saatte yazıyorum. Ücretleriniz hakkında bilgi alabilir miyim?','21:47'],['out','Hiç sorun değil '+d.v+' 🌙 Mesajınızı aldık. Danışmanımız yarın sabah 10:00\'dan sonra sizi arayıp tüm detayları anlatacak. Uygun mu?','21:47 <span class="tick">✓✓</span>'],['cus','Olur, teşekkürler','21:49']]}},
+ {time:'Cuma 17:00',sun:.5,col:'#FFB547',tag:'Haftalık rapor',h:'Hafta sonunda tek mesaj: neler oldu?',p:'Kaç başvuru geldi, kaçına dönüldü, kaç görüşme ve kayıt oldu, en çok hangi kanaldan geldi. Sayılar sizin verinizle dolar.',
+  m:function(){return [['rep','']]},boss:1}
+];
+var chips=$('#chips'),step=0,tok={},auto=true,started=false,vis=false;
+chips.innerHTML=STEPS.map(function(s,i){return '<button type="button" class="chip" data-i="'+i+'" aria-current="'+(i===0)+'"><span>'+s.time+'</span></button>'}).join('');
+chips.addEventListener('click',function(e){var c=e.target.closest('.chip');if(c)go(+c.dataset.i)});
+$('#dayNext').addEventListener('click',function(){go((step+1)%STEPS.length)});
+$('#dayPause').addEventListener('click',function(e){auto=!auto;e.target.textContent=auto?'Durdur':'Devam et';e.target.setAttribute('aria-pressed',String(!auto));if(auto)go(step)});
+document.querySelectorAll('.kind button').forEach(function(b){b.addEventListener('click',function(){kind=b.dataset.k;document.querySelectorAll('.kind button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});go(step)})});
+var arc=$('#arc'),sun=$('#sun');
+function placeSun(f,col){var L=arc.getTotalLength(),p=arc.getPointAtLength(L*f);sun.setAttribute('cx',p.x);sun.setAttribute('cy',p.y);sun.setAttribute('fill',col)}
+async function go(i){
+ tok.dead=true;var my=tok={};step=i;var s=STEPS[i],d=KD[kind];
+ dayEl.className='sec day s'+i;placeSun(s.sun,s.col);
+ chips.querySelectorAll('.chip').forEach(function(c,j){c.setAttribute('aria-current',String(j===i))});
+ var tx=$('#stepText');tx.classList.add('out');await wait(300);if(my.dead)return;
+ $('#clock').innerHTML=s.time.indexOf('Cuma')===0?'<small>Cuma</small>17:00':s.time;
+ $('#stepTag').textContent=s.tag;$('#stepH').textContent=s.h;$('#stepP').textContent=s.p;tx.classList.remove('out');
+ $('#dayName').textContent=s.boss?'Veli Takip · size özel':d.n;$('#dayAv').textContent=s.boss?'VT':d.a;$('#daySub').textContent=s.boss?'müdür bildirimi':'WhatsApp';
+ var box=$('#dayMsgs');box.innerHTML='';var ms=s.m(d);
+ var prog=$('#prog');prog.style.transition='none';prog.style.width='0';
+ for(var k=0;k<ms.length;k++){await wait(k?1100:350);if(my.dead)return;var m=ms[k],el=document.createElement('div');
+  if(m[0]==='rep'){el.className='b rep';el.innerHTML='<span class="tag">Haftalık rapor</span><h5>Bu hafta</h5><ul><li>Gelen başvuru<b>·</b></li><li>Dönülen başvuru<b>·</b></li><li>Görüşme<b>·</b></li><li>Kayıt<b>·</b></li><li>En çok gelen kanal<b>·</b></li></ul><i>Sayılar sizin kurumunuzun verisiyle dolar</i>'}
+  else{el.className='b '+m[0];el.innerHTML=m[0]==='sys'?m[1]:m[1].replace(/\n/g,'<br>')+'<i>'+m[2]+'</i>'}
+  box.appendChild(el);requestAnimationFrame(function(){el.classList.add('in')});box.scrollTop=box.scrollHeight}
+ if(!auto)return;var hold=still?6000:3800;
+ requestAnimationFrame(function(){prog.style.transition='width '+hold+'ms linear';prog.style.width='100%'});
+ await new Promise(function(r){setTimeout(r,hold)});if(my.dead||!auto)return;
+ if(!vis){started=false;return}go((i+1)%STEPS.length);
+}
+new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;if(vis&&!started){started=true;go(step)}})},{threshold:.25}).observe(dayEl);
+}
+/* message form */
+var fs=$('#fSend');
+if(fs){fs.addEventListener('click',function(){var n=$('#fName').value.trim(),c=$('#fCity').value.trim(),t=$('#fType').value;
+ var msg=MESAJ+(n?'\nKurum: '+n:'')+(c?'\nŞehir: '+c:'')+'\nTür: '+t;fs.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg);olay('Contact')});fs.href=waUrl}
 
 /* system simulation */
 var V='var(--coral)',K='var(--violet)',S='var(--ink)';
