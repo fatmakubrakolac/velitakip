@@ -810,11 +810,12 @@ footer .legal{border-top:0;padding-top:30px;display:block;font-size:.8rem;opacit
     <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener" style="min-height:68px;font-size:1.15rem;padding:0 2em"><svg><use href="#i-wa"/></svg>Ücretsiz Gizli Veli Testi</a>
     <form class="msgform" id="msgform" onsubmit="return false">
       <h3>Ya da bilgileri yazın, test hemen başlasın.</h3>
-      <p>Üç kutuyu doldurun. Gönder'e bastığınızda WhatsApp açılır, mesajınız hazır yazılmış olur.</p>
+      <p>Kutuları doldurun. Gönder'e bastığınızda WhatsApp açılır, mesajınız hazır yazılmış olur. Telefonunuzu yazarsanız ben de sizi arayabilirim.</p>
       <div class="frow">
         <label>Kurumunuzun adı<input id="fName" type="text" placeholder="Örn: Papatya Anaokulu" autocomplete="organization"></label>
         <label>Şehir / ilçe<input id="fCity" type="text" placeholder="Örn: Serdivan, Sakarya" autocomplete="address-level2"></label>
       </div>
+      <label>Telefonunuz (isteğe bağlı)<input id="fTel" type="tel" placeholder="Örn: 0532 123 45 67" autocomplete="tel"></label>
       <label>Kurum türü<select id="fType"><option>Kreş / Anaokulu</option><option>Kurs merkezi</option><option>LGS / YKS hazırlık</option><option>Etüt merkezi</option><option>Spor okulu</option><option>Dans / pilates stüdyosu</option><option>Dil / sanat okulu</option><option>Diğer</option></select></label>
       <a class="btn btn-wa" id="fSend" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Testi WhatsApp'tan başlatın</a>
       <p class="small">Ya da <a class="form-link" href="#" target="_blank" rel="noopener">1 dakikalık formu doldurun</a>, ben size döneyim.</p>
@@ -936,7 +937,8 @@ new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersectin
 /* message form */
 var fs=$('#fSend');
 if(fs){fs.addEventListener('click',function(){var n=$('#fName').value.trim(),c=$('#fCity').value.trim(),t=$('#fType').value;
- var msg=MESAJ+(n?'\nKurum: '+n:'')+(c?'\nŞehir: '+c:'')+'\nTür: '+t;fs.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg);olay('Contact')});fs.href=waUrl}
+ var msg=MESAJ+(n?'\nKurum: '+n:'')+(c?'\nŞehir: '+c:'')+'\nTür: '+t;fs.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg);olay('Contact');
+ var tel=$('#fTel')?$('#fTel').value.trim():'';if(n||c||tel){try{fetch('https://decent-rowan-633788.hostingersite.com/webhook/web-form',{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({sayfa:'Veli Takip',ad:n,telefon:tel,is:t,sehir:c,mesaj:'Gizli Veli Testi istiyor'})})}catch(e){}}});fs.href=waUrl}
 
 /* system simulation */
 var V='var(--coral)',K='var(--violet)',S='var(--ink)';
